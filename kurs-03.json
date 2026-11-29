@@ -23,10 +23,10 @@
   {
    "typ": "exam",
    "label": "Tentamen",
-   "titel": "Skriftligt prov, genomgång på eftermiddagen",
+   "titel": "Skriftligt prov på exam.net, grupppresentationer på eftermiddagen",
    "datum": "Onsdag 2 december · 09:00",
    "iso": "2026-12-02T09:00",
-   "duration": 3
+   "duration": 2
   },
   {
    "typ": "dead",
@@ -57,6 +57,11 @@
    "icon": "🦸",
    "label": "Livekodning — Mira hjälteäventyret",
    "href": "https://github.com/marcusjobb/Mira_hero_01_livekodning"
+  },
+  {
+   "icon": "🧮",
+   "label": "Kända algoritmer — körbar kod med testdata (Dijkstra, Quicksort m.fl.)",
+   "href": "https://github.com/marcusjobb/clo26-algoritmer"
   },
   {
    "icon": "🧰",
@@ -2177,7 +2182,7 @@
     }
    ],
    "publish": "2026-11-20",
-   "notering": "Inte tentastoff. Inlämning 2 (grupparbete) delas ut mån 23 nov. Bufferten i kursen: plats för EF, MongoDB och algoritm-halvdagen [ÖPPEN].",
+   "notering": "Inte tentastoff. Inlämning 2 (grupparbete) delas ut mån 23 nov. Algoritm-halvdagen flyttad till v.49 mån em (beslut Marcus 2026-11-29).",
    "mapp": "04_csharp_hidden_gems"
   },
   {
@@ -2185,34 +2190,167 @@
    "mapp": "05_tenta_och_presentationer",
    "titel": "Tenta och presentationer",
    "tid": "",
-   "mal": "Kan refaktorera enligt clean code, granska kod och har gjort tentan.",
+   "mal": "Har repeterat databaser, designmönster, UML, clean code och Kanban inför tentan, och har gjort tentan.",
    "amnen": [
     {
-     "titel": "Repetition — databaser och designmönster (måndag 30 nov)",
-     "beskrivning": "Hela kursens databasdel och designmönstren, inför tentan på onsdag.",
+     "titel": "Måndag 30 nov: dagsram",
+     "beskrivning": "Agenda, repetition av vecka 48, hur tentan går till och backspegel",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Måndag vecka 49 (dagsram)",
+       "href": "05_tenta_och_presentationer/lectures/v49_mandag_dagen_marp.md"
+      }
+     ],
+     "publish": "2026-11-27",
+     "assets": [
+      "05_tenta_och_presentationer/lectures/images/malte_dagsram.png"
+     ]
+    },
+    {
+     "titel": "Repetition: databaser",
+     "beskrivning": "Fildatabas, minnesdatabas och databasserver, ramverk för databaskopplingar och EF Core.",
      "tags": [
       "repetition",
       "tenta"
      ],
-     "notes": [
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
       {
-       "text": "Bildspel — Databaskopplingar i C# (repetition)",
-       "href": "05_tenta_och_presentationer/lectures/01_databaskopplingar_marp.md",
-       "tags": [
-        "repetition"
-       ]
+       "text": "Databaskopplingar i C# (repetition)",
+       "href": "05_tenta_och_presentationer/lectures/01_databaskopplingar_marp.md"
       }
      ],
+     "publish": "2026-11-27"
+    },
+    {
+     "titel": "Repetition: designmönster och UML",
+     "beskrivning": "Strategy, Factory, Observer, Builder och Repository: vilket problem varje mönster löser. Läsa ett klassdiagram.",
+     "tags": [
+      "repetition",
+      "tenta"
+     ],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Designmönster och UML (repetition)",
+       "href": "05_tenta_och_presentationer/lectures/02_designmonster_repetition_marp.md"
+      }
+     ],
+     "publish": "2026-11-27",
+     "assets": [
+      "05_tenta_och_presentationer/lectures/images/koncept_verktygslada.png",
+      "05_tenta_och_presentationer/lectures/images/qr_strategy.png",
+      "05_tenta_och_presentationer/lectures/images/qr_factory.png",
+      "05_tenta_och_presentationer/lectures/images/qr_observer.png",
+      "05_tenta_och_presentationer/lectures/images/qr_builder.png",
+      "05_tenta_och_presentationer/lectures/images/qr_repository.png",
+      "05_tenta_och_presentationer/lectures/diagrams/02_designmonster_repetition_marp_1.png"
+     ]
+    },
+    {
+     "titel": "Repetition: clean code, kodgranskning och Kanban",
+     "beskrivning": "Refaktorering, code smells, DRY, KISS, SRP och SoC, kodgranskning, Kanban och lite regex.",
+     "tags": [
+      "repetition",
+      "tenta"
+     ],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Clean code, kodgranskning och Kanban (repetition)",
+       "href": "05_tenta_och_presentationer/lectures/03_clean_code_och_kanban_repetition_marp.md"
+      }
+     ],
+     "publish": "2026-11-27",
+     "assets": [
+      "05_tenta_och_presentationer/lectures/images/koncept_stadad_verkstad.png",
+      "05_tenta_och_presentationer/lectures/images/koncept_kanban_kok.png"
+     ]
+    },
+    {
+     "titel": "Repetitionsövning: Kafé Kanelbullen",
+     "beskrivning": "Ett litet kassaprogram som repeterar hela kursen: databastyper, code smells, Strategy, Observer, klassdiagram och Kanban.",
+     "tags": [
+      "repetition",
+      "tenta"
+     ],
+     "notes": [],
+     "ovningar": {
+      "green": [
+       {
+        "text": "Kafé Kanelbullen (🟢 till 🔴)",
+        "href": "05_tenta_och_presentationer/exercises/repetition_kafe_kanelbullen.md"
+       }
+      ],
+      "amber": [],
+      "red": []
+     },
+     "publish": "2026-11-27",
+     "assets": [
+      "05_tenta_och_presentationer/exercises/images/malte_kassa.png"
+     ]
+    },
+    {
+     "titel": "Kända algoritmer (bra att känna till)",
+     "beskrivning": "Binärsökning, Dijkstra, Jaccard, Levenshtein, hashning, Quicksort och PageRank, och var de används. Inte tentastoff.",
+     "tags": [
+      "algoritmer"
+     ],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Kända algoritmer",
+       "href": "05_tenta_och_presentationer/lectures/04_kanda_algoritmer_marp.md"
+      }
+     ],
+     "publish": "2026-11-27",
+     "assets": [
+      "05_tenta_och_presentationer/lectures/images/intro_kortaste_vagen.png",
+      "05_tenta_och_presentationer/lectures/images/qr_algoritmer.png"
+     ]
+    },
+    {
+     "titel": "Onsdag 2 dec: tenta och grupppresentationer",
+     "beskrivning": "Tenta på förmiddagen, grupppresentationer av Inlämning 2 på eftermiddagen.",
+     "tags": [
+      "tenta"
+     ],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Onsdag vecka 49 (dagsram)",
+       "href": "05_tenta_och_presentationer/lectures/v49_onsdag_dagen_marp.md"
+      }
+     ],
+     "publish": "2026-11-27",
+     "assets": [
+      "05_tenta_och_presentationer/lectures/images/malte_tenta.png"
+     ]
+    },
+    {
+     "titel": "Fredag — Handledning (Discord)",
+     "beskrivning": "Frågor om Inlämning 2 och peer review. Ta med din fråga.",
+     "tags": [
+      "handledning"
+     ],
+     "notes": [],
      "ovningar": {
       "green": [],
       "amber": [],
       "red": []
-     },
-     "publish": "2026-11-27"
+     }
     }
    ],
    "publish": "2026-11-27",
-   "notering": "Mån 30 nov: repetition av databaser och designmönster. Tenta ons 2 dec 09–12, sedan grupppresentationer. Inlämning 2: sikta på att vara klar fre 4 dec, sista deadline sön 6 dec (extra tid för buggar)."
+   "notering": "Mån 30 nov fm: repetition av allt tentastoff (databaser, designmönster och UML, clean code, kodgranskning och Kanban) och repetitionsövningen Kafé Kanelbullen. Mån em: kända algoritmer, inte tentastoff (beslut Marcus 2026-11-29). Ons 2 dec: tenta 09–11, grupppresentationer 13–15. Fre: handledning på Discord. Inlämning 2: sikta på klart fre 4 dec, sista deadline sön 6 dec."
   }
  ],
  "bedomning": {
