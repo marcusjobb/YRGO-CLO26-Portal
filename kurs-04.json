@@ -1,0 +1,299 @@
+{
+ "kod": "CLO26",
+ "nummer": "04",
+ "namn": "Test och kvalitetssäkring i C#",
+ "period": "v.50–v.2",
+ "datum": "7 dec 2026 – 15 jan 2027",
+ "schema": "Mån + Ons campus 09–15 · Fre online 09–11 (handledning)",
+ "notering": "Ingen julledighet (CSN). Campus Mölndal är julstängt 21 dec–5 jan: mån 21 dec, ons 23 dec och mån 4 jan är online, ons 6 jan är röd dag och passet hålls i stället tors 7 jan (online). Tenta ons 23 dec 09–11 på exam.net, omtenta ons 13 jan. Inlämning 1 (grupp) delas ut mån 14 dec, deadline sön 3 jan 23:59. Inlämning 2 (grupp) deadline fre 15 jan 23:59.",
+ "nyckeldatum": [
+  {
+   "typ": "neutral",
+   "label": "Kursstart",
+   "titel": "Första lektionen",
+   "datum": "Måndag 7 december",
+   "iso": "2026-12-07"
+  },
+  {
+   "typ": "neutral",
+   "label": "Inlämning 1",
+   "titel": "Delas ut och grupperna tilldelas",
+   "datum": "Måndag 14 december",
+   "iso": "2026-12-14"
+  },
+  {
+   "typ": "exam",
+   "label": "Tentamen",
+   "titel": "Tentamen (online, exam.net)",
+   "datum": "Onsdag 23 december · 09–11",
+   "iso": "2026-12-23T09:00",
+   "duration": 2
+  },
+  {
+   "typ": "dead",
+   "label": "Deadline",
+   "titel": "Inlämning 1 — Tomtens automagiska chatbox (grupp)",
+   "datum": "Söndag 3 januari · 23:59",
+   "iso": "2027-01-03T23:59"
+  },
+  {
+   "typ": "exam",
+   "label": "Omtenta",
+   "titel": "Omtenta",
+   "datum": "Onsdag 13 januari · 09–11",
+   "iso": "2027-01-13T09:00",
+   "duration": 2
+  },
+  {
+   "typ": "dead",
+   "label": "Deadline",
+   "titel": "Inlämning 2 (grupp)",
+   "datum": "Fredag 15 januari · 23:59",
+   "iso": "2027-01-15T23:59"
+  }
+ ],
+ "githubBase": "https://github.com/marcusjobb/YRGO-CLO26-HT26Kursmaterial/blob/main/kurs-04-test-och-kvalitet/",
+ "links": [],
+ "betyg": {
+  "G": "Du har uppnått kursens mål: du kan förklara begreppen, skriva och köra unit tests, arbeta agilt och skriva ren, testbar kod.",
+  "VG": "Du går längre i inlämningarna: avancerade testscenarier och automatisering, att refaktorera och motivera dina beslut, och att utvärdera vad som hade kunnat göras effektivare."
+ },
+ "bedomning": {
+  "kalla": "Kursplan Test och kvalitetssäkring i C# (_teacher/kursplan.md), ej kontrollerad mot skolans PDF",
+  "betygsprinciper": {
+   "G": "Du har uppnått kursens mål: du kan förklara begreppen, skriva och köra unit tests, arbeta agilt och skriva ren, testbar kod.",
+   "VG": "Du går längre i inlämningarna: avancerade testscenarier och automatisering, att refaktorera och motivera dina beslut, och att utvärdera vad som hade kunnat göras effektivare."
+  }
+ },
+ "veckor": [
+  {
+   "nr": 50,
+   "titel": "Introduktion till testning och TDD",
+   "tid": "",
+   "mal": "Förstår vad ett unit test är, kan skriva och köra ett första test med xUnit och känner igen röd, grön och blå i TDD.",
+   "notering": "Mån 7 dec och ons 9 dec: lektion 09–15. Fre 11 dec: handledning online 09–11.",
+   "amnen": [
+    {
+     "titel": "Dagsram måndag",
+     "beskrivning": "Agenda, repetition och backspegel för måndagen",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Måndag vecka 50 (dagsram)",
+       "href": "01_unit_testning/lectures/v50_mandag_dagen_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Kursen: vad vi ska göra",
+     "beskrivning": "Veckorna, datumen och hur du får betyg",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Kursintro (bildspel)",
+       "href": "01_unit_testning/lectures/kursintro_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Vad är ett unit test? AAA och [Fact]",
+     "beskrivning": "Kundens mening, Arrange-Act-Assert och första testet",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Unit test och AAA (bildspel)",
+       "href": "01_unit_testning/lectures/unit_test_och_aaa_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Koppla in xUnit: Tomtens kalender",
+     "beskrivning": "Startkod och steg för att köra första gröna testet",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Tomtens kalender: startkod",
+       "href": "01_unit_testning/notes/tomtens_kalender_startkod.md"
+      },
+      {
+       "text": "Koppla in xUnit",
+       "href": "01_unit_testning/notes/koppla_in_xunit.md"
+      }
+     ],
+     "ovningar": {}
+    },
+    {
+     "titel": "Gissa metoden",
+     "beskrivning": "Testerna beskriver beteendet, du gissar koden",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Gissa metoden, sida 1",
+        "href": "01_unit_testning/exercises/gissa_metoden_1.md"
+       }
+      ]
+     }
+    },
+    {
+     "titel": "Tomtens verkstad: skriv egna tester och metoder",
+     "beskrivning": "Tisdagens huvudpass: sex små metoder med test först, plus en egen bonusmetod",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Tomtens verkstad: skriv egna tester och metoder",
+        "href": "01_unit_testning/exercises/tomtens_verkstad.md"
+       }
+      ]
+     }
+    },
+    {
+     "titel": "Vad kan gå fel?",
+     "beskrivning": "Gränsfall och sånt som kan gå sönder (onsdag)",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Vad kan gå fel? (bildspel)",
+       "href": "01_unit_testning/lectures/vad_kan_ga_fel_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Programmeringstermer",
+     "beskrivning": "Termlistan inför tentan. Läs igenom en gång.",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Termlista: Test och kvalitetssäkring",
+       "href": "01_unit_testning/terms/kurs4_termlista.md"
+      }
+     ],
+     "ovningar": {}
+    }
+   ],
+   "publish": "2026-12-04",
+   "tentafragor": [
+    {
+     "text": "Övningsfrågor: vecka 50, unit tests och TDD",
+     "href": "01_unit_testning/pre-exam/01_unit_test_tdd.md"
+    },
+    {
+     "text": "Övningsfrågor 2: vecka 50, mer unit tests och TDD",
+     "href": "01_unit_testning/pre-exam/02_unit_test_tdd_mer.md"
+    }
+   ],
+   "mapp": "01_unit_testning"
+  },
+  {
+   "nr": 51,
+   "titel": "Vi jobbar som ett team: Scrum, mockning och AI",
+   "tid": "",
+   "mal": "Kan arbeta i grupp med Scrum, skriva user stories med Gherkin och göra kod testbar med interface och mockning.",
+   "notering": "Mån 14 dec och ons 16 dec: lektion 09–15. Fre 18 dec: handledning online 09–11.",
+   "amnen": [
+    {
+     "titel": "Scrum, user stories och Gherkin",
+     "beskrivning": "Teamets rytm, och kundens mening får sitt riktiga namn",
+     "tags": [],
+     "notes": [],
+     "ovningar": []
+    },
+    {
+     "titel": "Interface, mockning och DI",
+     "beskrivning": "Göra kod testbar, och prata med en AI från kod",
+     "tags": [],
+     "notes": [],
+     "ovningar": []
+    }
+   ],
+   "publish": null,
+   "tentafragor": []
+  },
+  {
+   "nr": 52,
+   "titel": "Allt hänger ihop: integrationstester och tentan",
+   "tid": "",
+   "mal": "Förstår testpyramiden och hur man testar hela bygget, och klarar tentan.",
+   "notering": "Mån 21 dec och ons 23 dec online. Tenta ons 23 dec 09–11. Ingen lektion eller handledning 24 dec – 3 jan. Inlämning 1 (grupp) lämnas in sön 3 jan 23:59.",
+   "amnen": [
+    {
+     "titel": "Integrationstester och testpyramiden",
+     "beskrivning": "Från unit tests till hela systemet",
+     "tags": [],
+     "notes": [],
+     "ovningar": []
+    },
+    {
+     "titel": "Tentan, CI/CD och sprint review",
+     "beskrivning": "Tenta 09–11 på exam.net, därefter automatiska tester",
+     "tags": [],
+     "notes": [],
+     "ovningar": []
+    }
+   ],
+   "publish": null,
+   "tentafragor": []
+  },
+  {
+   "nr": 1,
+   "titel": "Titta tillbaka, bli bättre: kodkvalitet och teststrategier",
+   "tid": "",
+   "mal": "Kan utvärdera hur teamet jobbade, förstår kodkvalitet och komplexitet och väljer teststrategi för ett projekt.",
+   "notering": "Mån 4 jan online, tors 7 jan online (ersätter ons 6 jan som är röd dag) och fre 8 jan handledning online 09–11.",
+   "amnen": [
+    {
+     "titel": "Retrospektiv och kodkvalitet",
+     "beskrivning": "Hur gick det, och vad gör vi annorlunda nästa gång?",
+     "tags": [],
+     "notes": [],
+     "ovningar": []
+    },
+    {
+     "titel": "Teststrategier och kvalitetssäkring i projekt",
+     "beskrivning": "Vilket test skriver du först? (tors 7 jan, online)",
+     "tags": [],
+     "notes": [],
+     "ovningar": []
+    }
+   ],
+   "publish": null,
+   "tentafragor": []
+  },
+  {
+   "nr": 2,
+   "titel": "Mål! Kompletteringar och avslut",
+   "tid": "",
+   "mal": "Kompletterar, repeterar och avslutar kursen.",
+   "notering": "Mån 11 jan lektion. Ons 13 jan omtenta 09–11 och kursavslutning. Fre 15 jan handledning online 09–11, inlämning 2 lämnas in 23:59.",
+   "amnen": [
+    {
+     "titel": "Kompletteringar och repetition",
+     "beskrivning": "Det som behöver lagas innan slutet",
+     "tags": [],
+     "notes": [],
+     "ovningar": []
+    },
+    {
+     "titel": "Omtenta och kursavslutning",
+     "beskrivning": "Omtenta 09–11, därefter avslut",
+     "tags": [],
+     "notes": [],
+     "ovningar": []
+    }
+   ],
+   "publish": null,
+   "tentafragor": []
+  }
+ ]
+}
