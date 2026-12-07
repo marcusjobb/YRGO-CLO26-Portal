@@ -130,6 +130,10 @@
        "href": "01_unit_testning/notes/projektmall_konsol_xunit.md"
       },
       {
+       "text": "Läs först: var zipfilerna ska ligga (README)",
+       "href": "01_unit_testning/examples/README.md"
+      },
+      {
        "text": "Projektmall för Visual Studio (zip)",
        "href": "01_unit_testning/examples/KonsolXUnit-VisualStudio.zip"
       },
