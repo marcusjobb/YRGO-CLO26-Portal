@@ -284,12 +284,13 @@ mark { background:rgba(42,94,196,.2); color:inherit; border-radius:2px; padding:
   function vt(t, w) {
     var c = {}, k; for (k in t) c[k] = t[k];
     var f = function (l) { return ok(l, t, w); };
-    c.lektion = t.lektion && f(t.lektion) ? t.lektion : null;
+    c.lektion = arr(t.lektion).filter(f);
     c.notes = arr(t.notes).filter(f); c.examples = arr(t.examples).filter(f);
     c.inlamning = t.inlamning && f(t.inlamning) ? t.inlamning : null;
     c.ovningar = {};
-    ['green', 'amber', 'red'].forEach(function (lv) { c.ovningar[lv] = ((t.ovningar || {})[lv] || []).filter(f); });
-    var any = c.lektion || c.notes.length || c.examples.length || c.inlamning || c.ovningar.green.length || c.ovningar.amber.length || c.ovningar.red.length || t.bok;
+    Object.keys(t.ovningar || {}).forEach(function (lv) { c.ovningar[lv] = arr(t.ovningar[lv]).filter(f); });
+    var anyOvn = Object.keys(c.ovningar).some(function (lv) { return c.ovningar[lv].length; });
+    var any = c.lektion.length || c.notes.length || c.examples.length || c.inlamning || anyOvn || t.bok;
     return (eff(t, w) <= TODAY || any) ? c : null;
   }
   function visTopics(w) { return (w.amnen || []).map(function (t) { return vt(t, w); }).filter(Boolean); }
@@ -434,7 +435,7 @@ mark { background:rgba(42,94,196,.2); color:inherit; border-radius:2px; padding:
           ((t.tags || []).length ? '<div class="tags">' + t.tags.map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
           '<div class="links">';
         var notes = arr(t.notes);
-        if (t.lektion) html += '<div class="lrow">' + lk('', '📽', t.lektion) + '</div>';
+        arr(t.lektion).forEach(function (l) { html += '<div class="lrow">' + lk('', '📽', l) + '</div>'; });
         notes.forEach(function (n) {
           var btn = '';
           if (isLexa) {
@@ -452,10 +453,12 @@ mark { background:rgba(42,94,196,.2); color:inherit; border-radius:2px; padding:
             (t.inlamning.desc ? '<span class="odesc">' + esc(t.inlamning.desc) + '</span>' : '') + '</div>';
         }
         var ov = t.ovningar || {};
-        [['green', '🟢'], ['amber', '🟡'], ['red', '🔴']].forEach(function (lv) {
-          (ov[lv[0]] || []).forEach(function (o) {
+        var ICON = { green: '🟢', amber: '🟡', red: '🔴' };
+        var lvls = ['green', 'amber', 'red'].filter(function (k) { return ov[k]; }).concat(Object.keys(ov).filter(function (k) { return !ICON[k]; }));
+        lvls.map(function (k) { return [k, ICON[k] || '✏️']; }).forEach(function (lv) {
+          arr(ov[lv[0]]).forEach(function (o) {
             var id = reg(exercisePrompt(o));
-            html += '<div class="lrow">' + lk(lv[0], lv[1], o) +
+            html += '<div class="lrow">' + lk(ICON[lv[0]] ? lv[0] : '', lv[1], o) +
               '<button class="vm-btn" data-id="' + id + '" data-title="' + esc(o.text) + '" data-href="' + esc(o.href) + '">👨‍🏫 Fråga Marcus</button>' +
               (o.desc ? '<span class="odesc">' + esc(o.desc) + '</span>' : '') + '</div>';
           });
