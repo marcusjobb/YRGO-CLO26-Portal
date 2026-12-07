@@ -124,6 +124,18 @@
       {
        "text": "Koppla in xUnit",
        "href": "01_unit_testning/notes/koppla_in_xunit.md"
+      },
+      {
+       "text": "Genväg: projektmall med konsolapp och xUnit",
+       "href": "01_unit_testning/notes/projektmall_konsol_xunit.md"
+      },
+      {
+       "text": "Projektmall för Visual Studio (zip)",
+       "href": "01_unit_testning/examples/KonsolXUnit-VisualStudio.zip"
+      },
+      {
+       "text": "Projektmall för Rider (zip)",
+       "href": "01_unit_testning/examples/KonsolXUnit-Rider.zip"
       }
      ],
      "ovningar": {}
