@@ -171,6 +171,7 @@ mark { background:rgba(42,94,196,.2); color:inherit; border-radius:2px; padding:
         <option value="01">Kurs 01 — OOP i C#</option>
         <option value="02">Kurs 02 — Databaser och SQL</option>
         <option value="03">Kurs 03 — Fördjupad OOP</option>
+        <option value="04">Kurs 04 — Test och kvalitetssäkring</option>
       </select>
       <a class="sb-back" href="index.html">← Alla kurser</a>
     </div>
@@ -526,7 +527,7 @@ mark { background:rgba(42,94,196,.2); color:inherit; border-radius:2px; padding:
   }
 
   /* ── Start ────────────────────────────────────────── */
-  var kurs = '03', tm;
+  var kurs = '04', tm;
   $('menuBtn').onclick = function () { $('sidebar').classList.toggle('open'); };
   $('q').oninput = function () { var v = this.value.trim(); clearTimeout(tm); tm = setTimeout(function () { render(v); }, 180); };
   $('courseSelect').onchange = function () {
@@ -552,8 +553,8 @@ mark { background:rgba(42,94,196,.2); color:inherit; border-radius:2px; padding:
       $('main').innerHTML = '<div class="empty">Kunde inte ladda kursdata (' + esc(e.message) + '). Lokalt: starta <code>python3 -m http.server</code> i den här mappen.</div>';
     });
   }
-  var p = (new URLSearchParams(location.search).get('kurs') || '03').padStart(2, '0');
-  load(['01', '02', '03'].indexOf(p) > -1 ? p : '03');
+  var p = (new URLSearchParams(location.search).get('kurs') || '04').padStart(2, '0');
+  load(['01', '02', '03', '04'].indexOf(p) > -1 ? p : '04');
 })();
 </script>
 <script src="snow.js"></script>
