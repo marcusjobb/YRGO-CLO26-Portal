@@ -11,7 +11,22 @@
   document.body.appendChild(c);
   var g = c.getContext('2d'), w, h, flingor = [];
 
-  function storlek() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  /* Sidomenyn ligger över den vanliga snön, så den får ett eget lager ovanpå, beskuret till menyns yta */
+  var sida = document.querySelector('.sidebar'), c2 = null, g2 = null;
+  if (sida) {
+    c2 = document.createElement('canvas');
+    c2.setAttribute('aria-hidden', 'true');
+    c2.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:31';
+    document.body.appendChild(c2);
+    g2 = c2.getContext('2d');
+  }
+  function beskar() {
+    if (!c2) return;
+    var r = sida.getBoundingClientRect();
+    c2.style.clipPath = 'inset(' + r.top + 'px ' + Math.max(0, innerWidth - r.right) + 'px ' + Math.max(0, innerHeight - r.bottom) + 'px ' + r.left + 'px)';
+  }
+
+  function storlek() { w = c.width = innerWidth; h = c.height = innerHeight; if (c2) { c2.width = w; c2.height = h; beskar(); } }
   function ny(slumpaY) {
     return { x: Math.random() * w, y: slumpaY ? Math.random() * h : -10,
              r: 1 + Math.random() * 2.5, v: 0.4 + Math.random() * 0.9,
@@ -23,16 +38,20 @@
   for (var i = 0; i < antal; i++) flingor.push(ny(true));
 
   function rita() {
-    g.clearRect(0, 0, w, h);
-    g.fillStyle = 'rgba(255,255,255,0.85)';
-    g.shadowColor = 'rgba(120,150,200,0.6)';
-    g.shadowBlur = 3;
+    var lager = g2 ? [g, g2] : [g];
+    if (g2) beskar();
+    lager.forEach(function (x) {
+      x.clearRect(0, 0, w, h);
+      x.fillStyle = 'rgba(255,255,255,0.85)';
+      x.shadowColor = 'rgba(120,150,200,0.6)';
+      x.shadowBlur = 3;
+    });
     flingor.forEach(function (f, i) {
       f.fas += f.sv;
       f.y += f.v;
       f.x += Math.sin(f.fas) * 0.4;
       if (f.y > h + 10) flingor[i] = ny(false);
-      g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill();
+      lager.forEach(function (x) { x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); });
     });
     requestAnimationFrame(rita);
   }
