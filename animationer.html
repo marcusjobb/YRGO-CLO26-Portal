@@ -1,0 +1,328 @@
+<meta charset="UTF-8">
+<title>Animationer — CLO26</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root {
+  --bg:         #F1F2F8;
+  --surface:    #FFFFFF;
+  --surface2:   #F7F8FC;
+  --border:     #E2E5F0;
+  --text:       #1A1C2E;
+  --muted:      #6870A0;
+  --accent:     #5760D9;
+  --accent-dim: #ECEEFB;
+  --green:      #15803D;
+  --green-bg:   #DCFCE7;
+  --amber:      #B45309;
+  --amber-bg:   #FEF3C7;
+  --slate:      #64748B;
+  --slate-bg:   #F1F5F9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:         #0E0F18;
+    --surface:    #13141F;
+    --surface2:   #1A1B2A;
+    --border:     #1E2034;
+    --text:       #D0D4EE;
+    --muted:      #6068A0;
+    --accent:     #7A84F0;
+    --accent-dim: #1A1E42;
+    --green:      #4ADE80;
+    --green-bg:   #052E16;
+    --amber:      #FCD34D;
+    --amber-bg:   #1C1203;
+    --slate:      #94A3B8;
+    --slate-bg:   #1E2234;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:         #0E0F18;
+  --surface:    #13141F;
+  --surface2:   #1A1B2A;
+  --border:     #1E2034;
+  --text:       #D0D4EE;
+  --muted:      #6068A0;
+  --accent:     #7A84F0;
+  --accent-dim: #1A1E42;
+  --green:      #4ADE80;
+  --green-bg:   #052E16;
+  --amber:      #FCD34D;
+  --amber-bg:   #1C1203;
+  --slate:      #94A3B8;
+  --slate-bg:   #1E2234;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 0 0 4rem;
+}
+
+.prog-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 2.5rem 1.5rem;
+}
+.prog-inner { max-width: 1020px; margin: 0 auto; }
+.prog-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .4rem;
+}
+.prog-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  margin-bottom: .65rem;
+}
+.prog-meta { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 13px; color: var(--muted); }
+.prog-meta a { color: inherit; }
+
+.prog-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: .75rem 2.5rem;
+}
+.prog-strip-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.strip-bar-wrap { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.strip-bar-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+.strip-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.strip-chips { display: flex; gap: .5rem; }
+.strip-chip { display: flex; align-items: center; gap: .3rem; font-size: 11.5px; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; }
+.chip-done   { background: var(--green-bg); color: var(--green); }
+.chip-active { background: var(--accent-dim); color: var(--accent); }
+.chip-coming { background: var(--slate-bg); color: var(--slate); }
+
+.grid-wrap { max-width: 1020px; margin: 2rem auto; padding: 0 2.5rem; }
+.grid-label { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+.kurs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .75rem; }
+
+.kcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 1.1rem 1rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  position: relative;
+}
+a.kcard { transition: border-color .15s, box-shadow .15s, transform .1s; }
+a.kcard:hover { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(87,96,217,.08); transform: translateY(-1px); }
+.kcard.is-active { border-color: var(--accent); }
+.kcard.is-done   { opacity: .78; }
+.kcard.is-coming { cursor: default; }
+.kcard.is-extra  { border-style: dashed; }
+.kcard.is-extra .knr { font-size: 18px; }
+
+.kcard-top { display: flex; align-items: flex-start; gap: .75rem; }
+.knr {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+.kcard.is-done   .knr { background: var(--green-bg); color: var(--green); }
+.kcard.is-active .knr { background: var(--accent); color: #fff; }
+.kcard.is-coming .knr { background: var(--slate-bg); color: var(--slate); }
+
+.ktitle-wrap { flex: 1; min-width: 0; }
+.ktitle { font-size: 14px; font-weight: 700; line-height: 1.3; margin-bottom: .15rem; }
+.kperiod { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+
+.kcard-bottom { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.kstatus { display: inline-flex; align-items: center; gap: .3rem; font-size: 11.5px; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; }
+.kstatus.done   { background: var(--green-bg); color: var(--green); }
+.kstatus.active { background: var(--accent-dim); color: var(--accent); }
+.kstatus.coming { background: var(--slate-bg); color: var(--slate); }
+
+.kcard-arrow { font-size: 13px; color: var(--muted); transition: color .15s, transform .15s; }
+a.kcard:hover .kcard-arrow { color: var(--accent); transform: translateX(2px); }
+
+.kcard.is-active::before {
+  content: '';
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.prog-footer { max-width: 1020px; margin: 0 auto; padding: 0 2.5rem; font-size: 12px; color: var(--muted); }
+
+@media(max-width: 600px) {
+  .prog-header, .prog-strip { padding: 1.25rem 1rem 1rem; }
+  .grid-wrap, .prog-footer  { padding: 0 1rem; }
+  .strip-chips { display: none; }
+}
+@media(prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="prog-header">
+  <div class="prog-inner">
+    <div class="prog-eyebrow"><a href="./index.html" style="color:inherit">← Alla kurser</a></div>
+    <h1 class="prog-title">Animationer</h1>
+    <div class="prog-meta"><span>Klicka dig igenom eller tryck Spela upp. Börja där du känner dig nyfiken.</span></div>
+  </div>
+</header>
+
+<div class="grid-wrap">
+  <div class="grid-label">Objektorienterad programmering</div>
+  <div class="kurs-grid">
+    <a class="kcard" href="./oop-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🧬</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">Arv, abstract och interface</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">3 animationer: Arv, Abstract, Interface</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid-label">Design och struktur</div>
+  <div class="kurs-grid">
+    <a class="kcard" href="./designmonster-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🎬</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">Designmönster</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">6 animationer: Strategy, Observer, Observer med event, Builder, Repository, Factory</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+    <a class="kcard" href="./solid-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🧱</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">SOLID</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">5 animationer: ett ansvar, öppen och stängd, hålla löftet, små gränssnitt, bero på löften</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+    <a class="kcard" href="./ren-kod-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🧹</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">Ren kod</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">7 animationer: Extract Method, Rename, Magiska tal, Återanvändbar kod, Komplexitet, Coverage, Kodgranskning</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid-label">Verktyg</div>
+  <div class="kurs-grid">
+    <a class="kcard" href="./git-visuell-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🌿</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">Git</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">Välj lektion och verktyg och se vad som händer, steg för steg</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid-label">Test och kvalitet</div>
+  <div class="kurs-grid">
+    <a class="kcard" href="./tdd-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🔴</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">TDD och mock</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">2 animationer: rött, grönt, blått, och varför vi testar koden och inte databasen eller skrivaren</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+    <a class="kcard" href="./test-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🧪</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">Tester</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">3 animationer: [Theory] och listor, fuskaren och sabotören, gränser och tomma listor</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid-label">Arbeta i team</div>
+  <div class="kurs-grid">
+    <a class="kcard" href="./scrum-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🏃</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">Scrum och Kanban</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">9 animationer: teamet, backlog, planering, sprint, daily, review, retro, Definition of Done, Kanban</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid-label">AI i kod</div>
+  <div class="kurs-grid">
+    <a class="kcard" href="./openrouter-guide.html">
+      <div class="kcard-top">
+        <div class="knr" style="font-size:18px">🤖</div>
+        <div class="ktitle-wrap">
+          <div class="ktitle">AI via API (OpenRouter)</div>
+          <div class="kperiod" style="line-height:1.5;font-family:inherit;font-size:12px">3 animationer: skicka en fråga, läs JSON-svaret, spara historik</div>
+        </div>
+      </div>
+      <div class="kcard-bottom"><span class="kstatus coming">Animation</span><span class="kcard-arrow">→</span></div>
+    </a>
+  </div>
+</div>
+
+<div class="prog-footer">Marcus Ackre Medina · NionIT · Nion Education</div>
+<script src="snow.js"></script>
+<script src="jul.js"></script>
+<!-- nion-copyright --><p class="nion-copyright" style="max-width:900px;margin:28px auto 80px;padding:0 16px;font:12px/1.5 system-ui,sans-serif;color:#8a8f98;text-align:center">© 2025–2026 Nion Education. Alla rättigheter förbehållna. Fritt att läsa, men får inte användas av andra skolor eller utbildningsanordnare utan skriftligt tillstånd från Nion Education. Delar bygger på källor som anges i respektive dokument. <a href="https://github.com/marcusjobb/YRGO-CLO26-Portal/blob/main/LICENSE.md" style="color:inherit">Villkor</a></p>

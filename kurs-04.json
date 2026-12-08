@@ -80,6 +80,11 @@
    "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/tdd-guide.html"
   },
   {
+   "icon": "🤖",
+   "label": "AI via API (OpenRouter) — skicka en fråga, läs JSON-svaret, spara historik",
+   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/openrouter-guide.html"
+  },
+  {
    "icon": "🧭",
    "label": "Vägar efter utbildningen — framtida jobb, med fler övningar efter kurs 4",
    "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/vagar-efter-kurs-4.html"
