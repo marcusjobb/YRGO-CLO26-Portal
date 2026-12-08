@@ -95,7 +95,7 @@
      "lektion": [
       {
        "text": "Kursintro (bildspel)",
-       "href": "01_unit_testning/lectures/kursintro_marp.md"
+       "href": "01_unit_testning/lectures/10_kursintro_marp.md"
       }
      ]
     },
@@ -108,7 +108,7 @@
      "lektion": [
       {
        "text": "Unit test och AAA (bildspel)",
-       "href": "01_unit_testning/lectures/unit_test_och_aaa_marp.md"
+       "href": "01_unit_testning/lectures/11_unit_test_och_aaa_marp.md"
       }
      ]
     },
@@ -159,6 +159,34 @@
      }
     },
     {
+     "titel": "Vad kan gå fel?",
+     "beskrivning": "Gränsfall och sånt som kan gå sönder (måndag)",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Vad kan gå fel? Checklista för gränsfall",
+       "href": "01_unit_testning/notes/vad_kan_ga_fel.md"
+      }
+     ],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Vad kan gå fel? (bildspel)",
+       "href": "01_unit_testning/lectures/12_vad_kan_ga_fel_marp.md"
+      }
+     ],
+     "examples": [
+      {
+       "text": "Jultomten_live: kod och tester",
+       "href": "01_unit_testning/examples/jultomten_live_kod_och_tester.md"
+      },
+      {
+       "text": "Jultomten_live: testrapport",
+       "href": "01_unit_testning/examples/testrapport_jultomten_live.md"
+      }
+     ]
+    },
+    {
      "titel": "Tomtens verkstad: skriv egna tester och metoder",
      "beskrivning": "Tisdagens huvudpass: sex små metoder med test först, plus en egen bonusmetod",
      "tags": [],
@@ -173,17 +201,134 @@
      }
     },
     {
-     "titel": "Vad kan gå fel?",
-     "beskrivning": "Gränsfall och sånt som kan gå sönder (onsdag)",
+     "titel": "Dagsram onsdag",
+     "beskrivning": "Agenda, repetition och backspegel för onsdagen",
      "tags": [],
      "notes": [],
      "ovningar": {},
      "lektion": [
       {
-       "text": "Vad kan gå fel? (bildspel)",
-       "href": "01_unit_testning/lectures/vad_kan_ga_fel_marp.md"
+       "text": "Onsdag vecka 50 (dagsram)",
+       "href": "01_unit_testning/lectures/v50_onsdag_dagen_marp.md"
       }
      ]
+    },
+    {
+     "titel": "Skriv facit först",
+     "beskrivning": "Berättelser och lärdomar, utdatabandet och varför testet kommer först",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Skriv facit först (bildspel)",
+       "href": "01_unit_testning/lectures/21_skriv_facit_forst_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Gissa metoden, sida 2",
+     "beskrivning": "Gränsvärden och tomma listor, med tomtenivåer",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Gissa metoden, sida 2",
+        "href": "01_unit_testning/exercises/gissa_metoden_2.md"
+       }
+      ]
+     }
+    },
+    {
+     "titel": "Röd, grön, blå live",
+     "beskrivning": "Nissarnas lönemaskin, sabotören och fuskaren",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Skriv facit först: röd, grön, blå (TDD)",
+       "href": "01_unit_testning/notes/tdd_rod_gron_bla.md"
+      },
+      {
+       "text": "TDD: en längre artikel (C#-boken)",
+       "href": "01_unit_testning/notes/tdd_artikel_csharp_boken.md"
+      }
+     ],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Röd, grön, blå live (bildspel)",
+       "href": "01_unit_testning/lectures/22_rod_gron_bla_live_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "[Theory] och listor",
+     "beskrivning": "Ett test med många värden, och tomtens önskelista",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Theory och listor (bildspel)",
+       "href": "01_unit_testning/lectures/23_theory_och_listor_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Kalender-katan",
+     "beskrivning": "TDD på måndagens kalender: skottår och en dag som inte fanns",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Kalender-katan (bildspel)",
+       "href": "01_unit_testning/lectures/24_kalender_kata_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Vänd på det: mysteriet",
+     "beskrivning": "Tre misstänkta metoder: skriv testerna som avslöjar buggen (onsdag em)",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Vänd på det: mysteriet",
+        "href": "01_unit_testning/exercises/vand_pa_det.md"
+       }
+      ]
+     }
+    },
+    {
+     "titel": "Pepparkaksbageriet: TDD på egen hand",
+     "beskrivning": "Torsdagens läxa: hela röd, grön, blå (ingen deadline)",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Pepparkaksbageriet",
+        "href": "01_unit_testning/exercises/tdd_pepparkaksbageriet.md"
+       }
+      ]
+     }
+    },
+    {
+     "titel": "Gissa metoden, sida 3",
+     "beskrivning": "Ninjanivå, fredagens läxa och handledning",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Gissa metoden, sida 3",
+        "href": "01_unit_testning/exercises/gissa_metoden_3.md"
+       }
+      ]
+     }
     },
     {
      "titel": "Programmeringstermer",
@@ -207,6 +352,10 @@
     {
      "text": "Övningsfrågor 2: vecka 50, mer unit tests och TDD",
      "href": "01_unit_testning/pre-exam/02_unit_test_tdd_mer.md"
+    },
+    {
+     "text": "Övningsfrågor 3: vecka 50, vad kan gå fel och TDD i praktiken",
+     "href": "01_unit_testning/pre-exam/03_edge_cases_och_tdd.md"
     }
    ],
    "mapp": "01_unit_testning"
@@ -219,15 +368,15 @@
    "notering": "Mån 14 dec och ons 16 dec: lektion 09–15. Fre 18 dec: handledning online 09–11.",
    "amnen": [
     {
-     "titel": "Scrum, user stories och Gherkin",
-     "beskrivning": "Teamets rytm, och kundens mening får sitt riktiga namn",
+     "titel": "Scrum, user stories, use cases, Gherkin och estimering",
+     "beskrivning": "Teamets rytm, kundens mening får sitt riktiga namn, use case mot user story och planning poker. Inlämning 1 delas ut",
      "tags": [],
      "notes": [],
      "ovningar": []
     },
     {
      "titel": "Interface, mockning och DI",
-     "beskrivning": "Göra kod testbar, och prata med en AI från kod",
+     "beskrivning": "Göra kod testbar, jämföra testramverk (xUnit, NUnit, MSTest, NSubstitute) och prata med en AI från kod",
      "tags": [],
      "notes": [],
      "ovningar": []
@@ -269,8 +418,8 @@
    "notering": "Mån 4 jan online, tors 7 jan online (ersätter ons 6 jan som är röd dag) och fre 8 jan handledning online 09–11.",
    "amnen": [
     {
-     "titel": "Retrospektiv och kodkvalitet",
-     "beskrivning": "Hur gick det, och vad gör vi annorlunda nästa gång?",
+     "titel": "Retrospektiv, kodkvalitet och refaktorering",
+     "beskrivning": "Hur gick det? Komplexitet, verktyg för kodkvalitet, kodgranskning och refaktorering med motivering. Inlämning 2 delas ut",
      "tags": [],
      "notes": [],
      "ovningar": []
