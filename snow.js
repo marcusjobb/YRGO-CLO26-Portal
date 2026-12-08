@@ -37,6 +37,7 @@
   var antal = Math.min(120, Math.round(w * h / 15000));
   for (var i = 0; i < antal; i++) flingor.push(ny(true));
 
+  var id = 0;
   function rita() {
     var lager = g2 ? [g, g2] : [g];
     if (g2) beskar();
@@ -53,12 +54,12 @@
       if (f.y > h + 10) flingor[i] = ny(false);
       lager.forEach(function (x) { x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); });
     });
-    requestAnimationFrame(rita);
+    id = requestAnimationFrame(rita);
   }
-  /* Pausa när fliken är dold, så datorn inte jobbar i onödan */
-  var igang = true;
+  /* Pausa när fliken är dold. Bara en loop får vara igång, annars går snön snabbare för varje flikbyte */
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && !igang) { igang = true; rita(); } else if (document.hidden) igang = false;
+    if (document.hidden) { cancelAnimationFrame(id); id = 0; }
+    else if (!id) rita();
   });
   rita();
 })();

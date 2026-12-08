@@ -53,7 +53,23 @@
   }
  ],
  "githubBase": "https://github.com/marcusjobb/YRGO-CLO26-HT26Kursmaterial/blob/main/kurs-04-test-och-kvalitet/",
- "links": [],
+ "links": [
+  {
+   "icon": "🎬",
+   "label": "Designmönster — animerad guide (Strategy, Observer, Builder, Repository, Factory)",
+   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/designmonster-guide.html"
+  },
+  {
+   "icon": "🌿",
+   "label": "Lär dig Git — visuell guide",
+   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/git-visuell-guide.html"
+  },
+  {
+   "icon": "🧬",
+   "label": "Arv, abstract och interface — animerad guide",
+   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/oop-guide.html"
+  }
+ ],
  "betyg": {
   "G": "Du har uppnått kursens mål: du kan förklara begreppen, skriva och köra unit tests, arbeta agilt och skriva ren, testbar kod.",
   "VG": "Du går längre i inlämningarna: avancerade testscenarier och automatisering, att refaktorera och motivera dina beslut, och att utvärdera vad som hade kunnat göras effektivare."
