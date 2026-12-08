@@ -1,4 +1,4 @@
-/* Snö på portalen, 1 november till 15 januari. Lugn, klickar igenom och stängs av med "minska rörelse". */
+/* Snö på portalen, 1 november till 15 januari. Ligger bakom innehållet (z-index -1), lugn, klickar igenom och stängs av med "minska rörelse". */
 (function () {
   var nu = new Date(), m = nu.getMonth() + 1, d = nu.getDate();
   var sasong = m >= 11 || m === 12 || (m === 1 && d <= 15);
@@ -7,7 +7,7 @@
 
   var c = document.createElement('canvas');
   c.setAttribute('aria-hidden', 'true');
-  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1';
   document.body.appendChild(c);
   var g = c.getContext('2d'), w, h, flingor = [];
 
