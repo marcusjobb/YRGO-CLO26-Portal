@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLID – visuell guide</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d1d1f; --muted:#62666d; --line:#dedbd1;
+  --accent:#4f46e5; --accent-bg:#e9e7fd;
+  --bad:#dc2626; --bad-bg:#fde8e8;
+  --ok:#16a34a; --ok-bg:#e2f6e8;
+  --warn:#f59e0b; --warn-bg:#fff4dc;
+  --iface:#7c3aed; --iface-bg:#efe7fd;
+  --weapon:#0284c7; --weapon-bg:#e0f2fd;
+  --code-bg:#14161a; --code-ink:#e8e8ea; --code-line:#2a2d35; --code-hl:#2f3550;
+  --k:#c792ea; --t:#82aaff; --s:#c3e88d; --c:#7f8794; --n:#f78c6c;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15161a; --card:#1f2127; --ink:#f0f0f2; --muted:#a0a4ab; --line:#33363e;
+    --accent:#818cf8; --accent-bg:#2a2c4a;
+    --bad:#f87171; --bad-bg:#3b2224;
+    --ok:#4ade80; --ok-bg:#1f3527;
+    --warn:#fbbf24; --warn-bg:#3b3220;
+    --iface:#a78bfa; --iface-bg:#2d2547;
+    --weapon:#38bdf8; --weapon-bg:#1c3342;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 40px}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding:24px 0 8px}
+h1{margin:0 0 4px;font-size:1.6rem}
+.lead{margin:0;color:var(--muted)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.picker .lbl{color:var(--muted);font-size:.9rem}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[disabled]{opacity:.5;cursor:default}
+.blurb{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-bg);border-radius:0 8px 8px 0;font-size:.95rem}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.dot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+.dot[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.dot.done{color:var(--ink);border-color:var(--accent)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:1fr}.stagecol{order:-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cardhead{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.cardhead button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:2px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+pre.code{margin:0;padding:12px 0;background:var(--code-bg);color:var(--code-ink);font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;min-height:340px}
+pre.code .ln{display:block;padding:0 14px 0 8px;white-space:pre;border-left:3px solid transparent;opacity:.72;transition:opacity .4s,background .4s}
+pre.code .ln.hl{opacity:1;background:var(--code-hl);border-left-color:var(--accent)}
+pre.code .ln b{display:inline-block;width:2.2em;color:var(--c);font-weight:400;user-select:none}
+.k{color:var(--k)}.t{color:var(--t)}.s{color:var(--s)}.c{color:var(--c);font-style:italic}.n{color:var(--n)}
+.stagewrap{position:relative;width:100%;background:var(--card)}
+.stage{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0}
+.box{position:absolute;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 10px;
+  transition:left .8s ease,top .8s ease,width .8s ease,height .8s ease,opacity .5s ease,background .5s,border-color .5s,transform .8s ease;overflow:hidden}
+.box .bt{font-weight:700;font-size:15px;line-height:1.2}
+.box .bs{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.25}
+.box.hero{background:var(--accent-bg);border-color:var(--accent)}
+.box.hero .bt{font-size:18px}
+.box.bad{background:var(--bad-bg);border-color:var(--bad)}
+.box.ok{background:var(--ok-bg);border-color:var(--ok)}
+.box.chunk{background:var(--warn-bg);border-color:var(--warn);padding:5px 10px;z-index:2}
+.box.chunk .bt{font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.box.weapon{background:var(--weapon-bg);border-color:var(--weapon);z-index:2;padding:8px 6px;text-align:center}
+.box.weapon .bt{font-size:13px}
+.box.weapon.active{box-shadow:0 0 0 4px color-mix(in srgb,var(--weapon) 35%,transparent)}
+.box.iface{background:var(--iface-bg);border-color:var(--iface);border-style:dashed;text-align:center}
+.box.note{background:var(--ok-bg);border-color:var(--ok);text-align:center;padding:6px}
+.box.note .bt{font-size:14px;color:var(--ok)}
+.box.note.bad{background:var(--bad-bg);border-color:var(--bad)}
+.box.note.bad .bt{color:var(--bad)}
+svg.arrows{position:absolute;left:0;top:0;width:640px;height:400px;pointer-events:none;z-index:1}
+svg.arrows .a{opacity:0;transition:opacity .4s}
+svg.arrows .a.on{opacity:1}
+.packet{position:absolute;left:0;top:0;z-index:5;opacity:0;pointer-events:none}
+.packet span{display:block;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 10px;font:600 12.5px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.packet.big span{font-size:20px;padding:9px 22px;background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.box.sign{background:var(--accent);border-color:var(--accent);text-align:center;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:6}
+.box.sign .bt{font-size:26px;color:#fff;letter-spacing:.5px}
+.box.sign.bad{background:var(--bad);border-color:var(--bad)}
+.box.sign.bad .bt{font-size:21px}
+.explain{padding:14px 16px;border-top:1px solid var(--line)}
+.explain h2{margin:0 0 4px;font-size:1.1rem}
+.explain p{margin:4px 0}
+.tip{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn);font-size:.95rem}
+.out{margin:0;padding:10px 14px;background:var(--code-bg);color:var(--code-ink);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;min-height:84px;border-top:1px solid var(--line)}
+.out[hidden]{display:none}
+.out .p{color:var(--c)}
+.out .l{display:block;animation:fade .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:10px 0 14px}
+.bar .steps{margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.dot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{margin-top:22px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){
+  .box,svg.arrows .a,pre.code .ln{transition:none}
+  .out .l{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>SOLID – visuell guide</h1>
+    <p class="lead">SOLID är fem tumregler för kod som går att ändra utan att något går sönder. Här följer du tomtens verkstad, ett steg i taget: se koden växa, se boxarna flytta sig och se vad som händer när en regel bryts. Klicka dig igenom eller tryck Spela upp. Börja med S och ta dem i ordning.</p>
+  </header>
+
+  <div class="picker" id="patterns" role="tablist" aria-label="Princip"><span class="lbl">Princip:</span></div>
+  <p class="blurb" id="blurb"></p>
+  <div class="bar">
+    <div class="steps" id="steps" aria-label="Steg"></div>
+    <div class="controls">
+      <button class="btn" id="back" type="button">← Tillbaka</button>
+      <button class="btn primary" id="play" type="button">▶ Spela upp</button>
+      <button class="btn" id="next" type="button">Nästa →</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <section class="card" aria-label="C#-kod">
+      <div class="cardhead"><span id="codeTitle">Program.cs</span><button id="copy" type="button">Kopiera</button></div>
+      <pre class="code" id="code" tabindex="0"></pre>
+    </section>
+
+    <section class="card stagecol" aria-label="Animerad bild">
+      <div class="stagewrap" id="stagewrap">
+        <div class="stage" id="stage">
+          <svg class="arrows" id="arrows" viewBox="0 0 640 400" aria-hidden="true">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <pre class="out" id="out" aria-live="polite" hidden></pre>
+      <div class="explain" aria-live="polite">
+        <h2 id="title"></h2>
+        <div id="text"></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Vill du se hur det ser ut med riktiga designmönster? Titta på <a href="designmonster-guide.html">designmönster – visuell guide</a>.
+    Tips: pilknapparna på tangentbordet fungerar också.
+  </footer>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const W = 640, H = 400;
+
+/* Varje steg ändrar bara det som ska ändras. Resten ärvs från steget innan.
+   Alla element får sin startposition i steg 1 (med o:0 om de dyker upp senare),
+   så att de inte flyger in från hörnet. */
+
+/* ---------- S: Single Responsibility ---------- */
+const S = {
+  id: 's', name: 'S · Ett ansvar', codeTitle: 'GiftOrderService.cs',
+  blurb: '<b>S – Single Responsibility:</b> en klass ska ha <i>ett skäl att ändras</i>. Fråga dig själv: <b>vem ringer</b> om den här koden måste ändras?',
+  elements: ['proc', 'sled', 'reg', 'lab', 'note'],
+  steps: [
+    { title: 'Tomtens ordersystem',
+      text: `<p>Tomten har ett ordersystem. En enda metod, <code>Process</code>, tar emot en present och gör <b>tre saker</b>: kollar att släden orkar bära den, skriver in den i orderboken och skriver en etikett.</p><p>Det fungerar fint. Men fundera på en sak: <b>vem bestämmer</b> hur varje rad ska se ut?</p>`,
+      code: `class GiftOrderProcessor
+{
+    public void Process(string child, string gift, double weightKg)
+    {
+        // 1. Får släden plats?
+        if (weightKg > 20)
+            throw new InvalidOperationException("För tungt");
+
+        // 2. Skriv in i orderboken
+        Orders.Add($"{child}: {gift}");
+
+        // 3. Skriv etiketten
+        Console.WriteLine($"*** TILL {child.ToUpper()} ***");
+    }
+}`,
+      hl: [3, 14],
+      set: {
+        proc: { x:100, y:20,  w:440, h:250, o:1, cls:'hero',  t:'GiftOrderProcessor', s:'en metod, tre jobb' },
+        sled: { x:120, y:80,  w:400, h:54,  o:1, cls:'chunk', t:'if (weightKg > 20)', s:'1. får släden plats?' },
+        reg:  { x:120, y:142, w:400, h:54,  o:1, cls:'chunk', t:'Orders.Add(...)', s:'2. skriv i orderboken' },
+        lab:  { x:120, y:204, w:400, h:54,  o:1, cls:'chunk', t:'Console.WriteLine(...)', s:'3. skriv etiketten' },
+        note: { x:100, y:300, w:440, h:70,  o:0, cls:'note bad', t:'', s:'' }
+      }
+    },
+    { title: 'Fråga: vem ringer?',
+      text: `<p>Gör så här: för varje rad, fråga <b>vem som skulle ringa</b> om raden måste ändras.</p><p>Det är <b>tre olika personer</b>. Tre olika skäl att ändra samma metod. Det är precis det som SRP varnar för.</p>`,
+      code: `class GiftOrderProcessor
+{
+    public void Process(string child, string gift, double weightKg)
+    {
+        // Släd-chefen: får släden plats?
+        if (weightKg > 20)
+            throw new InvalidOperationException("För tungt");
+
+        // Tomtemor: orderboken
+        Orders.Add($"{child}: {gift}");
+
+        // Nissarna: etiketten
+        Console.WriteLine($"*** TILL {child.ToUpper()} ***");
+    }
+}`,
+      hl: [5, 13],
+      set: {
+        proc: { cls:'hero bad', s:'tre personer vill ändra samma metod' },
+        sled: { s:'Släd-chefen ringer: “nya släden tål 25 kg”' },
+        reg:  { s:'Tomtemor ringer: “spara i en databas”' },
+        lab:  { s:'Nissarna ringer: “ha en gran på etiketten”' }
+      },
+      tip: '<b>Tänk så här:</b> “en klass gör en sak” är en dålig regel, för nästan allt är “en sak”. Fråga i stället: <b>hur många olika personer kan tänkas be mig ändra den här klassen?</b>'
+    },
+    { title: 'Fredag eftermiddag',
+      text: `<p>Nissarna vill ha en gran på etiketten. Någon öppnar metoden och ändrar etikettraden.</p><p>Men metoden innehåller <b>också</b> viktgränsen. Fingret slinter, en nolla försvinner, och nu får släden bara bära 2 kg. Ingen märker det förrän tisdag.</p>`,
+      code: `public void Process(string child, string gift, double weightKg)
+{
+    if (weightKg > 2)          // oj, en nolla försvann
+        throw new InvalidOperationException("För tungt");
+
+    Orders.Add($"{child}: {gift}");
+
+    Console.WriteLine($"🎄 TILL {child.ToUpper()} 🎄");
+}`,
+      hl: [3, 8],
+      set: {
+        note: { o:1, t:'Ändrade etiketten, förstörde viktgränsen', s:'fel ändring, på fel ställe' }
+      }
+    },
+    { title: 'Dela upp: en klass per person',
+      text: `<p>Lösningen: <b>varje person som kan ringa får en egen klass</b>. Titta på bilden, bitarna flyttar ut.</p><p>Släd-chefen äger <code>SleighRules</code>, tomtemor äger orderboken och nissarna äger etiketten. Den som ändrar etiketten kan <b>inte</b> komma åt viktgränsen.</p>`,
+      code: `class SleighRules          // Släd-chefen
+{
+    public void EnsureFits(Gift gift) { /* viktgränsen */ }
+}
+
+interface IOrderRegister   // Tomtemor
+{
+    void Add(Gift gift);
+}
+
+interface ILabelPrinter    // Nissarna
+{
+    void Print(Gift gift);
+}`,
+      hl: [1, 14],
+      set: {
+        proc: { x:215, y:300, w:210, h:80, cls:'hero ok', t:'GiftOrderService', s:'äger bara ordningen' },
+        sled: { x:30,  y:110, w:180, h:90, cls:'weapon', t:'SleighRules', s:'Släd-chefen' },
+        reg:  { x:230, y:110, w:180, h:90, cls:'weapon', t:'IOrderRegister', s:'Tomtemor' },
+        lab:  { x:430, y:110, w:180, h:90, cls:'weapon', t:'ILabelPrinter', s:'Nissarna' },
+        note: { o:0 }
+      },
+      arrows: [ { a:'proc', b:'sled' }, { a:'proc', b:'reg' }, { a:'proc', b:'lab' } ]
+    },
+    { title: 'Kör: servicen leder flödet',
+      text: `<p>En fjärde klass, <code>GiftOrderService</code>, har ett enda jobb: <b>bestämma ordningen</b>. Den frågar först släd-chefen, sedan orderboken, sedan etiketten.</p><p>Servicen ändras bara om <i>flödet</i> ändras, till exempel “skicka även ett meddelande till tomtemor”.</p>`,
+      code: `class GiftOrderService(
+    SleighRules rules, IOrderRegister register, ILabelPrinter printer)
+{
+    public void Process(Gift gift)
+    {
+        rules.EnsureFits(gift);   // 1. släd-chefen
+        register.Add(gift);       // 2. tomtemor
+        printer.Print(gift);      // 3. nissarna
+    }
+}`,
+      hl: [6, 8],
+      arrows: [ { a:'proc', b:'sled' }, { a:'proc', b:'reg' }, { a:'proc', b:'lab' } ],
+      msgs: [
+        { a:'proc', b:'sled', out:'EnsureFits', back:'ok', dur:900 },
+        { a:'proc', b:'reg',  out:'Add',        back:'ok', dur:900, delay:1500 },
+        { a:'proc', b:'lab',  out:'Print',      back:'ok', dur:900, delay:3000 }
+      ],
+      lines: ['*** TILL KALLE ***', 'Innehåll: Tåg']
+    },
+    { title: 'Bonus: nu går det att testa',
+      text: `<p>Eftersom varje del är en egen klass kan vi byta ut dem i ett test. Testet behöver <b>ingen konsol och ingen databas</b>, bara två små listor som låtsas vara orderbok och skrivare.</p><p>Före uppdelningen gick det inte att testa viktgränsen utan att också skriva till konsolen.</p>`,
+      code: `[Fact]
+public void TooHeavyGift_IsNeitherRegisteredNorPrinted()
+{
+    var register = new FakeRegister();
+    var printer = new FakePrinter();
+    var service = new GiftOrderService(new SleighRules(), register, printer);
+
+    Assert.Throws<InvalidOperationException>(() =>
+        service.Process(new Gift("Kalle", GiftType.Train, 25m)));
+
+    Assert.Empty(register.Added);
+    Assert.Empty(printer.Printed);
+}`,
+      hl: [4, 6],
+      set: {
+        reg: { t:'FakeRegister', s:'en lista i minnet' },
+        lab: { t:'FakePrinter',  s:'en lista i minnet' }
+      },
+      arrows: [ { a:'proc', b:'sled' }, { a:'proc', b:'reg' }, { a:'proc', b:'lab' } ],
+      lines: ['Passed!  Failed: 0, Passed: 1']
+    },
+    { title: 'Dela inte för mycket',
+      text: `<p><b>Vardagsliknelse:</b> ett kök. Kocken lagar maten, kassören tar betalt, städaren städar. Tre personer, tre jobb, och ingen blir arg när menyn ändras.</p><p>Men om du gör en <i>egen</i> klass för varje rad kod får du hundra klasser med tre rader var, och ett flöde som bara går att följa med en debugger.</p>`,
+      code: `// Dela när TVÅ olika personer har skäl att
+// ändra samma kod.
+//
+// Tre metoder för SAMMA person?
+// Låt dem bo ihop.
+//
+// Fråga varje gång:
+//   Vem ringer om den här koden måste ändras?`,
+      set: {
+        proc: { cls:'hero ok' }
+      },
+      tip: '<b>Tumregel:</b> dela när två olika aktörer vill ändra samma kod, <i>inte</i> innan.'
+    }
+  ]
+};
+
+/* ---------- O: Open/Closed ---------- */
+const O = {
+  id: 'o', name: 'O · Öppen och stängd', codeTitle: 'WrappingCalculator.cs',
+  blurb: '<b>O – Open/Closed:</b> du ska kunna <i>lägga till</i> nytt beteende utan att <i>öppna</i> kod som redan fungerar och är testad.',
+  elements: ['calc', 'd1', 'd2', 'd3', 'rk', 'iface', 'note'],
+  steps: [
+    { title: 'Tomtens inslagning',
+      text: `<p>Att slå in en present kostar olika mycket beroende på vad det är. Tomten har löst det med en <code>switch</code>.</p><p>Det fungerar, och metoden är <b>testad</b>. Hon som skrev den är nöjd.</p>`,
+      code: `decimal WrappingCost(Gift gift) => gift.Type switch
+{
+    GiftType.Doll  => 5m,
+    GiftType.Train => 12m,
+    GiftType.Book  => 3m,
+    _ => throw new InvalidOperationException("Ingen regel")
+};`,
+      hl: [1, 7],
+      set: {
+        calc:  { x:100, y:20,  w:440, h:210, o:1, cls:'hero',  t:'WrappingCalculator', s:'kan alla leksaker' },
+        d1:    { x:120, y:78,  w:400, h:44,  o:1, cls:'chunk', t:'Doll => 5', s:'' },
+        d2:    { x:120, y:128, w:400, h:44,  o:1, cls:'chunk', t:'Train => 12', s:'' },
+        d3:    { x:120, y:178, w:400, h:44,  o:1, cls:'chunk', t:'Book => 3', s:'' },
+        rk:    { x:120, y:228, w:400, h:44,  o:0, cls:'chunk', t:'Rocket => 25 + vikt', s:'' },
+        iface: { x:110, y:20,  w:420, h:70,  o:0, cls:'iface', t:'IWrappingRule', s:'AppliesTo(gift) · Cost(gift)' },
+        note:  { x:100, y:318, w:440, h:56,  o:0, cls:'note bad', t:'', s:'' }
+      }
+    },
+    { title: 'Tomten: “nu gör vi raketer!”',
+      text: `<p>Raketer måste slås in på ett särskilt sätt. För att lägga till dem måste vi <b>öppna metoden</b> och lägga till en rad.</p><p>Metoden var testad och fungerade. Varje gång vi öppnar den finns det en liten chans att vi råkar förstöra dockan, tåget eller boken.</p>`,
+      code: `decimal WrappingCost(Gift gift) => gift.Type switch
+{
+    GiftType.Doll   => 5m,
+    GiftType.Train  => 12m,
+    GiftType.Book   => 3m,
+    GiftType.Rocket => 25m + gift.WeightKg,   // NY: vi måste öppna metoden
+    _ => throw new InvalidOperationException("Ingen regel")
+};`,
+      hl: [6, 6],
+      set: {
+        calc: { h:280, cls:'hero bad', s:'öppnas för varje ny leksak' },
+        rk:   { o:1 },
+        note: { o:1, t:'Metoden var testad och fungerade', s:'varje ändring kan förstöra de gamla' }
+      }
+    },
+    { title: 'Varje regel blir en klass',
+      text: `<p>Vi gör om koden först, med de tre leksaker vi har. <b>Varje inslagningsregel blir en egen klass</b>. Raketen får vänta.</p><p>Kalkylatorn ska inte längre <i>kunna</i> några leksaker. Den ska bara fråga reglerna.</p>`,
+      code: `class DollRule
+{
+    public decimal Cost(Gift gift) => 5m;
+}
+
+class TrainRule
+{
+    public decimal Cost(Gift gift) => 12m;
+}
+
+class BookRule
+{
+    public decimal Cost(Gift gift) => 3m;
+}`,
+      hl: [1, 14],
+      set: {
+        calc: { x:215, y:300, w:210, h:80, cls:'hero ok', t:'WrappingCalculator', s:'kan inga leksaker' },
+        d1:   { x:40,  y:130, w:130, h:80, cls:'weapon', t:'DollRule',  s:'5 kr' },
+        d2:   { x:185, y:130, w:125, h:80, cls:'weapon', t:'TrainRule', s:'12 kr' },
+        d3:   { x:330, y:130, w:125, h:80, cls:'weapon', t:'BookRule',  s:'3 kr' },
+        rk:   { x:470, y:130, w:130, h:80, o:0, cls:'weapon', t:'RocketRule', s:'25 kr + vikt' },
+        note: { o:0 }
+      }
+    },
+    { title: 'Ett löfte: interface',
+      text: `<p>Kalkylatorn måste kunna fråga <i>vilken regel som helst</i> utan att veta vilken. Därför behövs ett <b>löfte</b>, ett <code>interface</code>.</p><p>Alla regler lovar två saker: att svara på <b>“gäller jag för den här presenten?”</b> och <b>“vad kostar det?”</b>.</p>`,
+      code: `interface IWrappingRule
+{
+    bool AppliesTo(Gift gift);
+    decimal Cost(Gift gift);
+}
+
+class DollRule : IWrappingRule
+{
+    public bool AppliesTo(Gift gift) => gift.Type == GiftType.Doll;
+    public decimal Cost(Gift gift) => 5m;
+}`,
+      hl: [1, 5],
+      set: { iface: { o:1 } },
+      arrows: [ { a:'d1', b:'iface', dash:true }, { a:'d2', b:'iface', dash:true }, { a:'d3', b:'iface', dash:true } ]
+    },
+    { title: 'Kör: kalkylatorn frågar reglerna',
+      text: `<p>Kalkylatorn går igenom reglerna och tar <b>den första som säger “det gäller mig”</b>. Den vet ingenting om dockor eller tåg.</p><p>Titta: kalkylatorn frågar tåg-regeln, och får svaret 12 kr.</p>`,
+      code: `class WrappingCalculator(IEnumerable<IWrappingRule> rules)
+{
+    public decimal CostFor(Gift gift)
+        => rules.First(r => r.AppliesTo(gift)).Cost(gift);
+}`,
+      hl: [3, 4],
+      arrows: [
+        { a:'d1', b:'iface', dash:true }, { a:'d2', b:'iface', dash:true }, { a:'d3', b:'iface', dash:true },
+        { a:'calc', b:'iface', label:'rules' }
+      ],
+      msg: { a:'calc', b:'d2', out:'Train?', back:'12 kr', dur:1100 },
+      lines: ['Kalle: Tåg kostar 12 kr']
+    },
+    { title: 'Raketen: bara en ny klass',
+      text: `<p>Nu kommer raketerna. Vi skriver <b>en ny klass</b> och lägger den i listan. Kalkylatorn och de gamla reglerna <b>öppnas inte</b>.</p><p>Det är hela poängen: det som redan räknar rätt får vara ifred. Vi ändrar fortfarande en rad (där listan sätts ihop), men inte koden som räknar.</p>`,
+      code: `class RocketRule : IWrappingRule
+{
+    public bool AppliesTo(Gift gift) => gift.Type == GiftType.Rocket;
+    public decimal Cost(Gift gift) => 25m + gift.WeightKg;
+}
+
+// Den enda ändringen i gammal kod: en rad där reglerna sätts ihop
+var calculator = new WrappingCalculator(
+    [new DollRule(), new TrainRule(), new BookRule(), new RocketRule()]);`,
+      hl: [1, 5],
+      set: {
+        rk:   { o:1, cls:'weapon active' },
+        note: { x:20, y:228, w:200, h:56, o:1, cls:'note', t:'Inget gammalt öppnades', s:'' }
+      },
+      arrows: [
+        { a:'d1', b:'iface', dash:true }, { a:'d2', b:'iface', dash:true }, { a:'d3', b:'iface', dash:true },
+        { a:'rk', b:'iface', dash:true }, { a:'calc', b:'iface', label:'rules' }
+      ],
+      msg: { a:'calc', b:'rk', out:'Rocket?', back:'35 kr', dur:1200 },
+      lines: ['Olle: Raket kostar 35 kr']
+    },
+    { title: 'Eluttaget, och när det blir för mycket',
+      text: `<p><b>Vardagsliknelse:</b> ett eluttag. Du kan koppla in en ny lampa utan att öppna väggen. Uttaget är <i>stängt för ändring</i> men <i>öppet för utökning</i>.</p><p>Men varje abstraktion är en <b>gissning</b> om vad som kommer att ändras. Gissar du fel har du lagt till kod utan nytta.</p>`,
+      code: `// Varje abstraktion är en GISSNING.
+// Gissar du fel har du lagt till kod utan nytta.
+//
+// Tumregel: abstrahera vid TREDJE varianten,
+// inte första.
+//
+// Tomten hade tre leksaker och en fjärde på väg.
+// Då var det motiverat.`,
+      set: { note: { o:0 }, rk: { cls:'weapon' } },
+      tip: '<b>Tumregel:</b> första gången skriver du det rakt av. Andra gången noterar du det. Tredje gången gör du det till en regel-klass.'
+    }
+  ]
+};
+
+/* ---------- L: Liskov Substitution ---------- */
+const L = {
+  id: 'l', name: 'L · Hålla löftet', codeTitle: 'Presents.cs',
+  blurb: '<b>L – Liskov Substitution:</b> där koden väntar sig en bastyp ska <i>vilken subtyp som helst</i> fungera, utan överraskningar. Det räcker inte att det kompilerar.',
+  elements: ['sleigh', 't1', 't2', 'card', 'iface', 'sign', 'test'],
+  steps: [
+    { title: 'Löftet: alla presenter har en vikt',
+      text: `<p>Släden vill veta vad allt väger. Därför finns ett <b>löfte</b>: varje <code>IPresent</code> har alltid en vikt.</p><p>Docka och tåg är två sorters presenter. Släden bryr sig inte om vilken, bara att löftet håller.</p>`,
+      code: `interface IPresent
+{
+    string Name { get; }
+    decimal WeightKg { get; }    // löftet: alltid en vikt
+}
+
+class Toy(string name, decimal weightKg) : IPresent
+{
+    public string Name => name;
+    public decimal WeightKg => weightKg;
+}
+
+static class Sleigh
+{
+    public static decimal TotalWeight(IEnumerable<IPresent> presents)
+        => presents.Sum(p => p.WeightKg);
+}`,
+      hl: [1, 5],
+      set: {
+        iface:  { x:110, y:20,  w:420, h:70, o:1, cls:'iface', t:'IPresent', s:'löftet: har alltid en vikt' },
+        t1:     { x:40,  y:130, w:130, h:80, o:1, cls:'weapon', t:'Toy', s:'Docka, 1 kg' },
+        t2:     { x:185, y:130, w:125, h:80, o:1, cls:'weapon', t:'Toy', s:'Tåg, 4 kg' },
+        card:   { x:470, y:130, w:130, h:80, o:0, cls:'weapon', t:'GiftCard', s:'presentkort' },
+        sleigh: { x:215, y:300, w:210, h:80, o:1, cls:'hero', t:'Sleigh', s:'räknar ihop vikten' },
+        sign:   { x:150, y:225, w:340, h:56, o:0, cls:'sign bad', t:'Släden kan inte lastas', s:'' },
+        test:   { x:30,  y:290, w:170, h:90, o:0, cls:'note', t:'Kontraktstest', s:'WeightKg ≥ 0 för alla' }
+      },
+      arrows: [ { a:'t1', b:'iface', dash:true }, { a:'t2', b:'iface', dash:true }, { a:'sleigh', b:'iface', label:'IPresent' } ]
+    },
+    { title: 'Kör: släden räknar',
+      text: `<p>Släden frågar varje present: <b>“hur mycket väger du?”</b> och lägger ihop svaren. 1 kg plus 4 kg blir 5 kg.</p><p>Det funkar, eftersom alla håller löftet.</p>`,
+      code: `static class Sleigh
+{
+    public static decimal TotalWeight(IEnumerable<IPresent> presents)
+        => presents.Sum(p => p.WeightKg);
+}`,
+      hl: [3, 4],
+      arrows: [ { a:'t1', b:'iface', dash:true }, { a:'t2', b:'iface', dash:true }, { a:'sleigh', b:'iface', label:'IPresent' } ],
+      msgs: [
+        { a:'sleigh', b:'t1', out:'WeightKg?', back:'1 kg', dur:1000 },
+        { a:'sleigh', b:'t2', out:'WeightKg?', back:'4 kg', dur:1000, delay:1500 }
+      ],
+      lines: ['Släden bär 5 kg']
+    },
+    { title: 'En nisse hittar på: presentkort',
+      text: `<p>“Vi ger bort presentkort också!” Ett presentkort har ingen vikt, så nissen skriver att den <b>kastar ett fel</b> om någon frågar.</p><p>Och <b>det kompilerar</b>. Kompilatorn ser att <code>GiftCard</code> har en <code>WeightKg</code> och är nöjd. Men den vet inte vad som händer när man frågar.</p>`,
+      code: `class GiftCard(string name) : IPresent
+{
+    public string Name => name;
+
+    public decimal WeightKg
+        => throw new NotSupportedException("Ett presentkort väger inget.");
+}`,
+      hl: [5, 6],
+      set: { card: { o:1 } },
+      arrows: [ { a:'t1', b:'iface', dash:true }, { a:'t2', b:'iface', dash:true }, { a:'card', b:'iface', dash:true }, { a:'sleigh', b:'iface', label:'IPresent' } ]
+    },
+    { title: 'Kör igen: kraschen',
+      text: `<p>Släden frågar som vanligt. Dockan svarar 1 kg. Men presentkortet svarar med <b>ett fel</b>. Hela lastningen faller.</p><p>Subtypen (<code>GiftCard</code>) <b>bröt löftet</b> som basen (<code>IPresent</code>) gav: “jag har alltid en vikt”.</p>`,
+      code: `IPresent[] presents =
+[
+    new Toy("Docka", 1m),
+    new Toy("Tåg", 4m),
+    new GiftCard("Presentkort")
+];
+
+Sleigh.TotalWeight(presents);   // 💥 NotSupportedException`,
+      hl: [8, 8],
+      arrows: [ { a:'t1', b:'iface', dash:true }, { a:'t2', b:'iface', dash:true }, { a:'card', b:'iface', dash:true }, { a:'sleigh', b:'iface', label:'IPresent' } ],
+      msgs: [
+        { a:'sleigh', b:'t1',   out:'WeightKg?', back:'1 kg', dur:1000 },
+        { a:'sleigh', b:'card', out:'WeightKg?', back:'💥', dur:1000, delay:1500,
+          reveal: { card: { cls:'hero bad' }, sign: { o:1 } } }
+      ],
+      lines: ['Släden kan inte lastas: Ett presentkort väger inget.']
+    },
+    { title: 'Två sätt att laga det',
+      text: `<p><b>A. Håll löftet.</b> Ett presentkort väger noll. Då är löftet sant och släden behöver inte ändras.</p><p><b>B. Ändra löftet.</b> Dela i två interface: ett för “har ett namn” och ett för “har en vikt”. Släden tar då bara de som väger något.</p>`,
+      code: `// A. Håll löftet: ett kort väger noll.
+class GiftCard(string name) : IPresent
+{
+    public string Name => name;
+    public decimal WeightKg => 0m;
+}
+
+// B. Ändra löftet: dela i två interface.
+interface IPresent   { string Name { get; } }
+interface IWeighable { decimal WeightKg { get; } }`,
+      hl: [2, 6],
+      set: { card: { t:'GiftCard', s:'väger 0 kg', cls:'weapon' }, sign: { o:0 } },
+      arrows: [ { a:'t1', b:'iface', dash:true }, { a:'t2', b:'iface', dash:true }, { a:'card', b:'iface', dash:true }, { a:'sleigh', b:'iface', label:'IPresent' } ],
+      msg: { a:'sleigh', b:'card', out:'WeightKg?', back:'0 kg', dur:1000 },
+      lines: ['Släden bär 5 kg'],
+      tip: '<b>När A, när B?</b> A när noll är ett ärligt svar. B när det <i>inte finns något rimligt värde</i>.'
+    },
+    { title: 'Kontraktet som ett test',
+      text: `<p>Löftet bor ofta bara i någons huvud. Skriv ner det som ett <b>test</b> som körs mot <i>alla</i> presenter.</p><p>När någon lägger till en tredje sorts present körs samma test mot den, utan att du skriver något nytt. Det är <b>LSP som ett test</b>.</p>`,
+      code: `public static TheoryData<IPresent> Presents => new()
+{
+    new Toy("Docka", 1m),
+    new Toy("Tåg", 4m),
+    new GiftCard("Presentkort")
+};
+
+[Theory]
+[MemberData(nameof(Presents))]
+public void WeightKg_NeverThrowsAndIsNotNegative(IPresent present)
+    => Assert.True(present.WeightKg >= 0m);`,
+      hl: [8, 11],
+      set: { test: { o:1 } },
+      arrows: [ { a:'t1', b:'iface', dash:true }, { a:'t2', b:'iface', dash:true }, { a:'card', b:'iface', dash:true } ],
+      msgs: [
+        { a:'test', b:'t1',   out:'≥ 0?', back:'✓', dur:900 },
+        { a:'test', b:'t2',   out:'≥ 0?', back:'✓', dur:900, delay:700 },
+        { a:'test', b:'card', out:'≥ 0?', back:'✓', dur:900, delay:1400 }
+      ],
+      lines: ['Passed!  Failed: 0, Passed: 3']
+    },
+    { title: 'Batterier',
+      text: `<p><b>Vardagsliknelse:</b> en ficklampa som tar AA-batterier. Vilket AA-batteri som helst ska fungera, oavsett märke.</p><p>Ett batteri som <i>ser ut</i> som ett AA men inte ger någon ström passar i hålet (det “kompilerar”), men bryter löftet. Lampan blir mörk.</p>`,
+      code: `// En subtyp får inte lova mindre än basen:
+//
+//   - kasta fel där basen inte gör det
+//   - kräva mer än basen kräver
+//   - svara något som basen aldrig skulle svara
+//
+// Fråga: kan jag byta in subtypen
+// utan att koden som använder den märker något?`,
+      set: { test: { o:0 } },
+      tip: '<b>Tecken på LSP-brott:</b> <code>NotSupportedException</code>, <code>NotImplementedException</code> eller en <code>if (x is Y)</code> som kollar vilken subtyp det är.'
+    }
+  ]
+};
+
+/* ---------- I: Interface Segregation ---------- */
+const I = {
+  id: 'i', name: 'I · Små gränssnitt', codeTitle: 'Elves.cs',
+  blurb: '<b>I – Interface Segregation:</b> ingen ska behöva bero på metoder den inte använder. Hellre flera <i>små</i> interface än ett stort.',
+  elements: ['fat', 'i1', 'i2', 'i3', 'w1', 'w2', 'w3', 'client'],
+  steps: [
+    { title: 'Ett stort interface',
+      text: `<p>I tomtens verkstad jobbar tre sorters nissar. Någon har skrivit <b>ett</b> interface som beskriver allt en nisse kan göra: packa, baka och flyga släden.</p><p>Det ser ordnat ut. Alla nissar lovar samma sak.</p>`,
+      code: `interface IElf
+{
+    void Pack();
+    void Bake();
+    void Fly();
+}`,
+      hl: [1, 5],
+      set: {
+        fat:    { x:110, y:140, w:420, h:100, o:1, cls:'iface', t:'IElf', s:'Pack() · Bake() · Fly()' },
+        i1:     { x:30,  y:150, w:180, h:60,  o:0, cls:'iface', t:'IPacker', s:'Pack()' },
+        i2:     { x:230, y:150, w:180, h:60,  o:0, cls:'iface', t:'IBaker',  s:'Bake()' },
+        i3:     { x:430, y:150, w:180, h:60,  o:0, cls:'iface', t:'IFlyer',  s:'Fly()' },
+        w1:     { x:40,  y:290, w:170, h:80,  o:1, cls:'weapon', t:'PackingElf', s:'packar paket' },
+        w2:     { x:235, y:290, w:170, h:80,  o:1, cls:'weapon', t:'BakingElf',  s:'bakar pepparkakor' },
+        w3:     { x:430, y:290, w:170, h:80,  o:1, cls:'weapon', t:'SleighPilot', s:'flyger släden' },
+        client: { x:215, y:20,  w:210, h:70,  o:0, cls:'hero', t:'PackingHall', s:'vill bara att någon packar' }
+      },
+      arrows: [ { a:'w1', b:'fat', dash:true }, { a:'w2', b:'fat', dash:true }, { a:'w3', b:'fat', dash:true } ]
+    },
+    { title: 'Alla måste kunna allt',
+      text: `<p>Men en packnisse kan inte baka och en bakare kan inte flyga. Ändå <b>måste varje klass implementera alla tre metoderna</b>.</p><p>Resultatet: halva metoderna är bara <code>throw new NotImplementedException()</code>, en bomb som väntar på att någon ska anropa den.</p>`,
+      code: `class PackingElf : IElf
+{
+    public void Pack() { /* packar paket */ }
+    public void Bake() => throw new NotImplementedException();
+    public void Fly()  => throw new NotImplementedException();
+}`,
+      hl: [4, 5],
+      set: {
+        w1: { cls:'bad', s:'Bake() och Fly() kastar fel' },
+        w2: { cls:'bad', s:'Pack() och Fly() kastar fel' },
+        w3: { cls:'bad', s:'Pack() och Bake() kastar fel' }
+      },
+      arrows: [ { a:'w1', b:'fat', dash:true }, { a:'w2', b:'fat', dash:true }, { a:'w3', b:'fat', dash:true } ]
+    },
+    { title: 'Och den som bara vill packa?',
+      text: `<p>Packhallen vill bara ha någon som <b>packar</b>. Men för att få det måste den be om en hel <code>IElf</code>.</p><p>Nu <b>beror Packhallen på Bake() och Fly()</b>, fast den aldrig använder dem. Ändras en av dem måste Packhallen ändå kompileras om och testas om.</p>`,
+      code: `class PackingHall(IElf elf)
+{
+    public void PackGifts()
+        => elf.Pack();   // vill bara packa, men beror på ALLT
+}`,
+      hl: [1, 4],
+      set: { client: { o:1 } },
+      arrows: [ { a:'w1', b:'fat', dash:true }, { a:'w2', b:'fat', dash:true }, { a:'w3', b:'fat', dash:true }, { a:'client', b:'fat', color:'bad', label:'IElf' } ]
+    },
+    { title: 'Dela upp: ett litet interface per jobb',
+      text: `<p>Lösningen: <b>ett litet interface per jobb</b>. Titta på bilden, det stora interfacet delas i tre.</p><p>Varje nisse implementerar bara det den faktiskt kan. Och en nisse som kan flera saker får implementera flera interface.</p>`,
+      code: `interface IPacker { void Pack(); }
+interface IBaker  { void Bake(); }
+interface IFlyer  { void Fly(); }
+
+class PackingElf : IPacker
+{
+    public void Pack() { /* packar paket */ }
+}
+
+// En klass får implementera flera:
+class SuperElf : IPacker, IBaker { /* ... */ }`,
+      hl: [1, 3],
+      set: {
+        fat:    { o:0 },
+        i1:     { o:1 }, i2: { o:1 }, i3: { o:1 },
+        w1:     { x:30,  y:290, w:180, h:80, cls:'weapon', s:'packar paket' },
+        w2:     { x:230, y:290, w:180, h:80, cls:'weapon', s:'bakar pepparkakor' },
+        w3:     { x:430, y:290, w:180, h:80, cls:'weapon', s:'flyger släden' }
+      },
+      arrows: [ { a:'w1', b:'i1', dash:true }, { a:'w2', b:'i2', dash:true }, { a:'w3', b:'i3', dash:true }, { a:'client', b:'i1', label:'IPacker' } ]
+    },
+    { title: 'Kör: Packhallen ber om en packare',
+      text: `<p>Packhallen ber nu bara om en <code>IPacker</code>. Den vet ingenting om att det finns bakare och piloter.</p><p>Ändras <code>Bake()</code> påverkas inte Packhallen alls. <b>Den beror bara på det den använder.</b></p>`,
+      code: `class PackingHall(IPacker packer)
+{
+    public void PackGifts() => packer.Pack();
+}`,
+      hl: [1, 4],
+      arrows: [ { a:'w1', b:'i1', dash:true }, { a:'w2', b:'i2', dash:true }, { a:'w3', b:'i3', dash:true }, { a:'client', b:'i1', label:'IPacker' } ],
+      msg: { a:'client', b:'w1', out:'Pack()', back:'klart', dur:1100 },
+      lines: ['PackingElf packar Kalles tåg']
+    },
+    { title: 'Fjärrkontrollen',
+      text: `<p><b>Vardagsliknelse:</b> en fjärrkontroll med femtio knappar när du bara vill byta kanal. Du behöver två knappar, men du bär runt på alla femtio, och den som designar kontrollen kan inte ändra en knapp utan att tänka på dig.</p><p>Små interface är som små fjärrkontroller: de ger bara de knappar som behövs.</p>`,
+      code: `// Dela efter vad ANVÄNDAREN behöver,
+// inte efter vad implementeraren kan.
+//
+// Tecken på att ett interface är för stort:
+//   - metoder som kastar NotImplementedException
+//   - implementeringar med tomma metoder
+//   - en ändring i en metod som tvingar
+//     omkompilering hos alla som använder interfacet`,
+      tip: '<b>Tumregel:</b> om du har skrivit <code>throw new NotImplementedException()</code> i en klass som ska implementera ett interface, då är interfacet troligen för stort.'
+    }
+  ]
+};
+
+/* ---------- D: Dependency Inversion ---------- */
+const D = {
+  id: 'd', name: 'D · Bero på löften', codeTitle: 'GiftOrderService.cs',
+  blurb: '<b>D – Dependency Inversion:</b> bero på <i>löften</i> (interface), inte på <i>detaljer</i> (konkreta klasser). Då kan du byta detaljen utan att röra den som använder den.',
+  elements: ['svc', 'conc', 'pdf', 'fake', 'iface', 'comp', 'note'],
+  steps: [
+    { title: 'Servicen väljer själv',
+      text: `<p>Tomtens <code>GiftOrderService</code> skriver ut etiketter. För att få en skrivare skapar den <b>själv</b> en <code>ConsoleLabelPrinter</code> med <code>new</code>.</p><p>Det fungerar. Men nu är servicen <b>fastlåst</b> vid just den skrivaren.</p>`,
+      code: `class GiftOrderService
+{
+    private readonly ConsoleLabelPrinter _printer = new();
+
+    public void Process(Gift gift)
+    {
+        // ...
+        _printer.Print(gift);
+    }
+}`,
+      hl: [3, 3],
+      set: {
+        svc:   { x:60,  y:30,  w:340, h:90, o:1, cls:'hero', t:'GiftOrderService', s:'skapar sin skrivare själv' },
+        conc:  { x:140, y:300, w:180, h:80, o:1, cls:'weapon', t:'ConsoleLabelPrinter', s:'skriver i konsolen' },
+        pdf:   { x:440, y:300, w:180, h:80, o:0, cls:'weapon', t:'PdfLabelPrinter', s:'sparar som PDF' },
+        fake:  { x:440, y:300, w:160, h:80, o:0, cls:'weapon', t:'FakeLabelPrinter', s:'bara en lista' },
+        iface: { x:130, y:170, w:220, h:60, o:0, cls:'iface', t:'ILabelPrinter', s:'Print(gift)' },
+        comp:  { x:450, y:30,  w:170, h:90, o:0, cls:'note', t:'Program.cs', s:'väljer skrivare' },
+        note:  { x:450, y:30,  w:170, h:90, o:0, cls:'note bad', t:'Testet skriver i konsolen', s:'går inte att byta ut' }
+      },
+      arrows: [ { a:'svc', b:'conc', label:'new' } ]
+    },
+    { title: 'Problemet: tomtemor vill ha PDF',
+      text: `<p>Tomtemor vill ha etiketterna som PDF. Då måste vi <b>öppna servicen</b> och byta ut raden som skapar skrivaren.</p><p>Och när vi ska testa servicen skriver den <b>på riktigt i konsolen</b>. Det går inte att byta ut den mot något som bara låtsas.</p>`,
+      code: `class GiftOrderService
+{
+    // Vill tomtemor ha PDF? Då öppnar vi klassen och byter raden:
+    private readonly ConsoleLabelPrinter _printer = new();
+
+    public void Process(Gift gift)
+    {
+        // ...
+        _printer.Print(gift);
+    }
+}`,
+      hl: [3, 4],
+      set: {
+        svc:  { cls:'hero bad', s:'måste öppnas för att byta skrivare' },
+        pdf:  { o:1 },
+        note: { o:1 }
+      },
+      arrows: [ { a:'svc', b:'conc', label:'new' }, { a:'svc', b:'pdf', color:'bad', label:'?' } ]
+    },
+    { title: 'Vänd på beroendet: ett löfte emellan',
+      text: `<p>Vi sätter ett <b>löfte</b> mellan dem: <code>ILabelPrinter</code>. Servicen pratar nu bara med löftet.</p><p>Se hur pilen <i>vänds</i>: förut pekade servicen ner på en detalj. Nu pekar detaljerna upp mot löftet. Därför heter det <b>inversion</b>.</p>`,
+      code: `interface ILabelPrinter
+{
+    void Print(Gift gift);
+}
+
+class ConsoleLabelPrinter : ILabelPrinter { /* konsolen */ }
+class PdfLabelPrinter     : ILabelPrinter { /* PDF-fil  */ }`,
+      hl: [1, 4],
+      set: {
+        svc:   { s:'vet bara: det finns en ILabelPrinter', cls:'hero' },
+        conc:  { x:40,  y:300, w:160, h:80 },
+        pdf:   { x:240, y:300, w:160, h:80 },
+        iface: { o:1 },
+        note:  { o:0 }
+      },
+      arrows: [ { a:'svc', b:'iface', label:'_printer' }, { a:'conc', b:'iface', dash:true }, { a:'pdf', b:'iface', dash:true } ]
+    },
+    { title: 'Någon utifrån lämnar in rätt skrivare',
+      text: `<p>Men vem bestämmer då <i>vilken</i> skrivare som används? <b>Någon utifrån</b>, ofta <code>Program.cs</code>. Skrivaren skickas in i konstruktorn.</p><p>Det kallas <b>dependency injection</b>: servicen får det den behöver i stället för att skaffa det själv.</p>`,
+      code: `class GiftOrderService(ILabelPrinter printer)
+{
+    public void Process(Gift gift)
+    {
+        // ...
+        printer.Print(gift);
+    }
+}
+
+// Program.cs väljer vilken skrivare som används:
+var service = new GiftOrderService(new ConsoleLabelPrinter());`,
+      hl: [1, 1],
+      set: { comp: { o:1, s:'new ConsoleLabelPrinter()' } },
+      arrows: [ { a:'svc', b:'iface', label:'printer' }, { a:'conc', b:'iface', dash:true }, { a:'pdf', b:'iface', dash:true }, { a:'comp', b:'svc' } ]
+    },
+    { title: 'Kör med konsolskrivaren',
+      text: `<p>Servicen anropar löftet, och löftet leder till den skrivare som <code>Program.cs</code> valde. Här blir det konsolen.</p>`,
+      code: `var service = new GiftOrderService(new ConsoleLabelPrinter());
+service.Process(new Gift("Kalle", GiftType.Train, 3.5m));`,
+      hl: [2, 2],
+      arrows: [ { a:'svc', b:'iface', label:'printer' }, { a:'conc', b:'iface', dash:true }, { a:'pdf', b:'iface', dash:true }, { a:'comp', b:'svc' } ],
+      msgs: [
+        { a:'svc', b:'iface', out:'Print(gift)', dur:1000 },
+        { a:'iface', b:'conc', out:'Print(gift)', dur:1000, delay:1400, reveal: { conc: { cls:'weapon active' } } }
+      ],
+      lines: ['*** TILL KALLE ***', 'Innehåll: Tåg']
+    },
+    { title: 'Byt skrivare: servicen rörs inte',
+      text: `<p>Tomtemor får sin PDF. Vi ändrar <b>bara en rad i Program.cs</b>. <code>GiftOrderService</code> är exakt samma kod som förut, och den vet inte ens att något har bytts.</p>`,
+      code: `var service = new GiftOrderService(new PdfLabelPrinter());   // enda raden som ändras
+service.Process(new Gift("Kalle", GiftType.Train, 3.5m));`,
+      hl: [1, 1],
+      set: { conc: { cls:'weapon' }, comp: { s:'new PdfLabelPrinter()' }, svc: { cls:'hero ok' } },
+      arrows: [ { a:'svc', b:'iface', label:'printer' }, { a:'conc', b:'iface', dash:true }, { a:'pdf', b:'iface', dash:true }, { a:'comp', b:'svc' } ],
+      msgs: [
+        { a:'svc', b:'iface', out:'Print(gift)', dur:1000 },
+        { a:'iface', b:'pdf', out:'Print(gift)', dur:1000, delay:1400, reveal: { pdf: { cls:'weapon active' } } }
+      ],
+      lines: ['PDF-etikett sparad: kalle.pdf']
+    },
+    { title: 'Testet får en fake',
+      text: `<p>Och testet? Det skickar in en <b>fake</b>: en skrivare som bara sparar i en lista. Servicen vet inte skillnad.</p><p>Nu kan vi testa att servicen verkligen anropar <code>Print</code>, <b>utan att något skrivs ut</b>.</p>`,
+      code: `class FakeLabelPrinter : ILabelPrinter
+{
+    public List<Gift> Printed { get; } = [];
+    public void Print(Gift gift) => Printed.Add(gift);
+}
+
+var printer = new FakeLabelPrinter();
+new GiftOrderService(printer).Process(gift);
+Assert.Single(printer.Printed);`,
+      hl: [1, 5],
+      set: { fake: { o:1 }, pdf: { cls:'weapon' }, comp: { t:'Testet', s:'new FakeLabelPrinter()' } },
+      arrows: [ { a:'svc', b:'iface', label:'printer' }, { a:'conc', b:'iface', dash:true }, { a:'pdf', b:'iface', dash:true }, { a:'fake', b:'iface', dash:true }, { a:'comp', b:'svc' } ],
+      msgs: [
+        { a:'svc', b:'iface', out:'Print(gift)', dur:1000 },
+        { a:'iface', b:'fake', out:'Print(gift)', dur:1000, delay:1400, reveal: { fake: { cls:'weapon active' } } }
+      ],
+      lines: ['Passed!  Failed: 0, Passed: 1']
+    },
+    { title: 'Vägguttaget',
+      text: `<p><b>Vardagsliknelse:</b> en lampa beror på <i>uttaget i väggen</i>, inte på vilket kraftverk strömmen kommer från. Du kan byta från kolkraft till vindkraft utan att lampan märker något.</p><p>Tre lätt förvirrade ord: <b>DIP</b> är principen (bero på löften). <b>DI</b> är sättet att skicka in dem. En <b>IoC-container</b> är ett verktyg som gör det åt dig, och är inget krav.</p>`,
+      code: `// DIP:  bero på abstraktioner, inte detaljer.
+// DI:   skicka in beroendena utifrån, oftast i konstruktorn.
+// IoC-container: ett verktyg som skickar in åt dig.
+//
+// Du behöver DIP och DI.
+// Du behöver INTE en container för att komma igång.`,
+      set: { comp: { t:'Program.cs', s:'väljer skrivare' } },
+      tip: '<b>Vanligt misstag:</b> att göra ett interface för <i>varje</i> klass. Gör det där du faktiskt vill kunna byta ut något, till exempel mot en fake i ett test.'
+    }
+  ]
+};
+
+const PATTERNS = [S, O, L, I, D];
+const COMING = [];
+
+/* ============ HJÄLPFUNKTIONER ============ */
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW = 'class|interface|public|private|new|return|var|string|void|static|else|if|int|bool|using|namespace|decimal|throw|switch|readonly|true|false|null|is|nameof';
+const TOKEN = new RegExp('(\\/\\/.*$)|(\\$?"(?:[^"\\\\]|\\\\.)*")|\\b('+KW+')\\b|\\b([A-Z][A-Za-z0-9_]*)\\b|\\b(\\d+)\\b','g');
+function highlight(line){
+  let out = '', last = 0, m;
+  TOKEN.lastIndex = 0;
+  while ((m = TOKEN.exec(line))){
+    out += esc(line.slice(last, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 't' : 'n';
+    out += '<span class="'+cls+'">'+esc(m[0])+'</span>';
+    last = m.index + m[0].length;
+  }
+  return out + esc(line.slice(last));
+}
+
+/* ============ TILLSTÅND ============ */
+let pat = S, cur = 0, timer = null, token = 0;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const boxes = {};
+const stage = $('stage'), wrap = $('stagewrap'), svg = $('arrows');
+
+/* Bygg en div per element en gång */
+function buildBoxes(){
+  Object.keys(boxes).forEach(k => { boxes[k].remove(); delete boxes[k]; });
+  pat.elements.forEach(id => {
+    const d = document.createElement('div');
+    d.className = 'box'; d.style.opacity = 0;
+    d.innerHTML = '<div class="bt"></div><div class="bs"></div>';
+    stage.appendChild(d); boxes[id] = d;
+  });
+}
+
+/* Räkna ut tillståndet för ett steg: slå ihop alla steg fram till och med i */
+function stateAt(i){
+  const st = {};
+  pat.elements.forEach(id => st[id] = { x:0, y:0, w:100, h:60, o:0, cls:'', t:'', s:'', d:0, r:0 });
+  for (let k = 0; k <= i; k++){
+    const set = pat.steps[k].set || {};
+    Object.keys(set).forEach(id => Object.assign(st[id], set[id]));
+    const aft = k < i ? (pat.steps[k].after || {}) : {};
+    Object.keys(aft).forEach(id => Object.assign(st[id], aft[id]));
+    if (k < i){ Object.keys(set).forEach(id => { st[id].d = 0; }); Object.keys(aft).forEach(id => { st[id].d = 0; }); }
+  }
+  return st;
+}
+
+function applyState(st){
+  Object.keys(st).forEach(id => {
+    const s = st[id], d = boxes[id];
+    d.style.left = s.x+'px'; d.style.top = s.y+'px';
+    d.style.width = s.w+'px'; d.style.height = s.h+'px';
+    d.style.opacity = s.o;
+    d.style.transitionDelay = (s.d || 0) + 'ms';
+    d.style.transform = s.r ? 'rotate(' + s.r + 'deg)' : 'none';
+    d.className = 'box ' + s.cls;
+    d.firstChild.textContent = s.t;
+    d.lastChild.textContent = s.s;
+    d.lastChild.style.display = s.s ? '' : 'none';
+  });
+}
+
+/* Pilar: från kant till kant mellan två boxars mittpunkter */
+function edge(r, tx, ty){
+  const cx = r.x + r.w/2, cy = r.y + r.h/2, dx = tx - cx, dy = ty - cy;
+  if (!dx && !dy) return {x:cx, y:cy};
+  const k = Math.min((r.w/2)/Math.abs(dx || 1e-9), (r.h/2)/Math.abs(dy || 1e-9));
+  return { x: cx + dx*k, y: cy + dy*k };
+}
+function line(st, a, b){
+  const A = st[a], B = st[b];
+  const ac = {x:A.x+A.w/2, y:A.y+A.h/2}, bc = {x:B.x+B.w/2, y:B.y+B.h/2};
+  return { p: edge(A, bc.x, bc.y), q: edge(B, ac.x, ac.y) };
+}
+function drawArrows(st, list){
+  svg.querySelectorAll('.a').forEach(n => n.remove());
+  (list || []).forEach(ar => {
+    const { p, q } = line(st, ar.a, ar.b);
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'a');
+    g.style.color = ar.color ? 'var(--'+ar.color+')' : (ar.dash ? 'var(--iface)' : 'var(--accent)');
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', p.x); l.setAttribute('y1', p.y); l.setAttribute('x2', q.x); l.setAttribute('y2', q.y);
+    l.setAttribute('stroke', 'currentColor'); l.setAttribute('stroke-width', ar.dash ? 2 : 2.5);
+    if (ar.dash) l.setAttribute('stroke-dasharray', '6 5');
+    l.setAttribute('marker-end', 'url(#ah)');
+    g.appendChild(l);
+    if (ar.label){
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', (p.x+q.x)/2 + 8); t.setAttribute('y', (p.y+q.y)/2);
+      t.setAttribute('fill', 'currentColor'); t.setAttribute('font-size', '13');
+      t.setAttribute('font-family', 'ui-monospace,Menlo,Consolas,monospace');
+      t.textContent = ar.label; g.appendChild(t);
+    }
+    svg.appendChild(g);
+    requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('on')));
+  });
+}
+
+/* Pricken(arna) som bär meddelandet. Flera kan åka samtidigt (eller med delay),
+   svar är valfritt, och 'reveal' visar en del när just den pricken kommit fram. */
+function runMessage(st, msgs, myToken, done){
+  const list = Array.isArray(msgs) ? msgs : [msgs];
+  const live = JSON.parse(JSON.stringify(st));
+  let left = list.length;
+  const fin = () => { left--; if (left === 0 && myToken === token) done(); };
+  function reveal(m){
+    if (!m.reveal || myToken !== token) return;
+    Object.keys(m.reveal).forEach(id => Object.assign(live[id], m.reveal[id]));
+    applyState(live);
+  }
+  list.forEach(m => {
+    const { p, q } = line(st, m.a, m.b);
+    const el = document.createElement('div');
+    el.className = 'packet' + (m.big ? ' big' : ''); el.innerHTML = '<span></span>';
+    const span = el.firstChild;
+    stage.appendChild(el);
+    function leg(from, to, text, cb){
+      if (myToken !== token) return;
+      span.textContent = text; el.style.opacity = 1;
+      const anim = el.animate(
+        [{ transform:`translate(${from.x}px,${from.y}px)` }, { transform:`translate(${to.x}px,${to.y}px)` }],
+        { duration: m.dur || 1100, easing:'ease-in-out', fill:'forwards' });
+      anim.onfinish = () => { if (myToken === token) cb(); };
+    }
+    const end = () => { el.remove(); fin(); };
+    const arrive = () => { reveal(m); if (m.back) leg(q, p, m.back, end); else end(); };
+    setTimeout(() => leg(p, q, m.out, arrive), m.delay || 0);
+  });
+}
+
+function showOut(lines, animate){
+  const o = $('out');
+  o.hidden = !(lines && lines.length) && !animate;
+  o.innerHTML = '<span class="p">$ dotnet run</span>' +
+    (lines || []).map((l, i) => {
+      const anim = animate === 'all' || (animate && i === lines.length-1);
+      return '<span class="l"'+(anim ? '' : ' style="animation:none"')+'>'+esc(l)+'</span>';
+    }).join('');
+}
+
+/* Delar som ska dyka upp först när meddelandet kommit fram */
+function applyAfter(st, step){
+  if (!step.after) return;
+  const st2 = JSON.parse(JSON.stringify(st));
+  Object.keys(step.after).forEach(id => Object.assign(st2[id], step.after[id]));
+  applyState(st2);
+}
+
+/* ============ VISA ETT STEG ============ */
+function show(i){
+  cur = Math.max(0, Math.min(pat.steps.length-1, i));
+  const step = pat.steps[cur], st = stateAt(cur), myToken = ++token;
+  stage.querySelectorAll('.packet').forEach(n => n.remove());
+
+  const lines = step.code.split('\n');
+  $('code').innerHTML = lines.map((l, n) =>
+    '<span class="ln'+(step.hl && n+1 >= step.hl[0] && n+1 <= step.hl[1] ? ' hl' : '')+'"><b>'+(n+1)+'</b>'+highlight(l)+'</span>').join('');
+  $('title').textContent = (cur+1) + '. ' + step.title;
+  $('text').innerHTML = step.text;
+  const tip = $('tip'); tip.hidden = !step.tip; tip.innerHTML = step.tip || '';
+
+  applyState(st);
+  drawArrows(st, []);
+  const prevLines = (pat.steps.slice(0, cur).reverse().find(x => x.lines) || {}).lines;
+  const own = step.lines;
+  const msgs = step.msgs || step.msg;
+
+  const delay = reduce ? 0 : 850;
+  setTimeout(() => {
+    if (myToken !== token) return;
+    drawArrows(st, step.arrows);
+    if (msgs && !reduce){
+      showOut(step.msgs ? [] : (own ? own.slice(0, -1) : []), false);
+      runMessage(st, msgs, myToken, () => { applyAfter(st, step); showOut(own, own ? (step.msgs ? 'all' : true) : false); });
+    } else {
+      applyAfter(st, step);
+      showOut(own || (step.keepOut ? prevLines : null) || [], false);
+    }
+  }, delay);
+  if (!own && !step.keepOut) showOut([], false);
+
+  document.querySelectorAll('.dot').forEach((d, n) => {
+    d.setAttribute('aria-current', n === cur ? 'step' : 'false');
+    d.classList.toggle('done', n < cur);
+  });
+  $('back').disabled = cur === 0;
+  $('next').disabled = cur === pat.steps.length-1;
+  try { history.replaceState(null, '', '#' + pat.id + '-' + (cur+1)); } catch (e) {}
+}
+
+/* ============ UI ============ */
+function buildSteps(){
+  const sp = $('steps'); sp.innerHTML = '';
+  pat.steps.forEach((st, n) => {
+    const d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button'; d.textContent = n+1; d.title = st.title;
+    d.addEventListener('click', () => { stop(); show(n); });
+    sp.appendChild(d);
+  });
+}
+function buildUI(){
+  const pk = $('patterns');
+  PATTERNS.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = p.name; b.dataset.id = p.id;
+    b.setAttribute('role', 'tab');
+    b.addEventListener('click', () => setPattern(p, 0));
+    pk.appendChild(b);
+  });
+  COMING.forEach(n => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.disabled = true; b.textContent = n + ' (kommer)';
+    pk.appendChild(b);
+  });
+}
+function setPattern(p, step){
+  stop(); token++;
+  pat = p;
+  document.querySelectorAll('#patterns .chip[data-id]').forEach(c =>
+    c.setAttribute('aria-selected', c.dataset.id === p.id ? 'true' : 'false'));
+  $('blurb').innerHTML = p.blurb; $('codeTitle').textContent = p.codeTitle || 'Program.cs';
+  buildBoxes(); buildSteps();
+  show(step);
+}
+function fit(){
+  const k = wrap.clientWidth / W;
+  stage.style.transform = 'scale('+k+')';
+  wrap.style.height = (H*k)+'px';
+}
+function stop(){ clearInterval(timer); timer = null; $('play').textContent = '▶ Spela upp'; }
+function play(){
+  if (timer){ stop(); return; }
+  if (cur >= pat.steps.length-1) show(0);
+  $('play').textContent = '⏸ Pausa';
+  timer = setInterval(() => {
+    if (cur >= pat.steps.length-1){ stop(); return; }
+    show(cur+1);
+  }, 8500);
+}
+$('next').addEventListener('click', () => { stop(); show(cur+1); });
+$('back').addEventListener('click', () => { stop(); show(cur-1); });
+$('play').addEventListener('click', play);
+$('copy').addEventListener('click', async () => {
+  const b = $('copy');
+  try { await navigator.clipboard.writeText(pat.steps[cur].code); b.textContent = 'Kopierad ✓'; }
+  catch (e) { b.textContent = 'Markera koden själv'; }
+  setTimeout(() => b.textContent = 'Kopiera', 1800);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight'){ stop(); show(cur+1); }
+  if (e.key === 'ArrowLeft'){ stop(); show(cur-1); }
+});
+window.addEventListener('resize', fit);
+
+buildUI(); fit();
+{
+  const m = /^#([a-z]+)-(\d+)$/.exec(location.hash);
+  const p = m ? (PATTERNS.find(x => x.id === m[1]) || S) : S;
+  setPattern(p, m ? parseInt(m[2], 10) - 1 : 0);
+}
+</script>
+<!-- nion-copyright --><p class="nion-copyright" style="max-width:900px;margin:28px auto 80px;padding:0 16px;font:12px/1.5 system-ui,sans-serif;color:#8a8f98;text-align:center">© 2025–2026 Nion Education. Alla rättigheter förbehållna. Fritt att läsa, men får inte användas av andra skolor eller utbildningsanordnare utan skriftligt tillstånd från Nion Education. Delar bygger på källor som anges i respektive dokument. <a href="https://github.com/marcusjobb/YRGO-CLO26-Portal/blob/main/LICENSE.md" style="color:inherit">Villkor</a></p>
+</body>
+</html>
