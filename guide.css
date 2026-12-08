@@ -153,3 +153,5 @@ pre.code .ln.miss{opacity:1;background:rgba(248,113,113,.22);border-left-color:#
 .box.person[data-name="Teamet"]{--who:var(--accent)}
 .box.person[data-name="Fuskaren"]{--who:light-dark(#ea580c,#fb923c)}
 .box.person[data-name="Sabotören"]{--who:var(--bad)}
+.box.person[data-name="Nisse"]{--who:var(--bad)}
+.box.person[data-name="Städaren"]{--who:var(--ok)}

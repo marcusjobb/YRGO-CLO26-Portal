@@ -3,7 +3,7 @@ const W = 640, H = 400;
 /* ============ HJÄLPFUNKTIONER ============ */
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const KW = 'class|interface|public|private|new|return|var|string|void|static|else|if|int|bool|using|namespace|switch|case|default|decimal|const|readonly|foreach|in|record|async|await|while|true|false|null|continue|break';
+const KW = 'class|interface|public|private|new|return|var|string|void|static|else|if|int|bool|using|namespace|switch|case|default|decimal|const|readonly|foreach|in|record|async|await|while|true|false|null|continue|break|protected|internal|sealed|abstract|partial|override';
 const TOKEN = new RegExp('(\\/\\/.*$)|(\\$?"(?:[^"\\\\]|\\\\.)*")|\\b('+KW+')\\b|\\b([A-Z][A-Za-z0-9_]*)\\b|\\b(\\d+)\\b','g');
 function highlight(line){
   let out = '', last = 0, m;

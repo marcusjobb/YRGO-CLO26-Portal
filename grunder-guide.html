@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C#-grunder – visuell guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>C#-grunder – visuell guide</h1>
+    <p class="lead">Se vad som egentligen händer med variabler, samlingar och objekt. Klicka dig igenom eller tryck Spela upp.</p>
+  </header>
+
+  <div class="picker" id="patterns" role="tablist" aria-label="Ämne"><span class="lbl">Ämne:</span></div>
+  <p class="blurb" id="blurb"></p>
+  <div class="bar">
+    <div class="steps" id="steps" aria-label="Steg"></div>
+    <div class="controls">
+      <button class="btn" id="back" type="button">← Tillbaka</button>
+      <button class="btn primary" id="play" type="button">▶ Spela upp</button>
+      <button class="btn" id="next" type="button">Nästa →</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <section class="card" aria-label="C#-kod">
+      <div class="cardhead"><span>C#</span><button id="copy" type="button">Kopiera</button></div>
+      <pre class="code" id="code" tabindex="0"></pre>
+    </section>
+
+    <section class="card stagecol" aria-label="Animerad bild">
+      <div class="stagewrap" id="stagewrap">
+        <div class="stage" id="stage">
+          <svg class="arrows" id="arrows" viewBox="0 0 640 400" aria-hidden="true">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <pre class="out" id="out" aria-live="polite" hidden></pre>
+      <div class="explain" aria-live="polite">
+        <h2 id="title"></h2>
+        <div id="text"></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Se även <a href="oop-guide.html">Arv, abstract och interface</a> och <a href="ren-kod-guide.html">Ren kod och test</a>.
+    Tips: pilknapparna på tangentbordet fungerar också.
+  </footer>
+</div>
+
+<script src="basics-data.js"></script>
+<script src="guide-engine.js"></script>
+<!-- nion-copyright --><p class="nion-copyright" style="max-width:900px;margin:28px auto 80px;padding:0 16px;font:12px/1.5 system-ui,sans-serif;color:#8a8f98;text-align:center">© 2025–2026 Nion Education. Alla rättigheter förbehållna. Fritt att läsa, men får inte användas av andra skolor eller utbildningsanordnare utan skriftligt tillstånd från Nion Education. Delar bygger på källor som anges i respektive dokument. <a href="https://github.com/marcusjobb/YRGO-CLO26-Portal/blob/main/LICENSE.md" style="color:inherit">Villkor</a></p>
+</body>
+</html>
