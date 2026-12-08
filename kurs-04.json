@@ -55,11 +55,6 @@
  "githubBase": "https://github.com/marcusjobb/YRGO-CLO26-HT26Kursmaterial/blob/main/kurs-04-test-och-kvalitet/",
  "links": [
   {
-   "icon": "🎬",
-   "label": "Designmönster — animerad guide (Strategy, Observer, Builder, Repository, Factory)",
-   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/designmonster-guide.html"
-  },
-  {
    "icon": "🌿",
    "label": "Lär dig Git — visuell guide",
    "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/git-visuell-guide.html"
@@ -68,6 +63,26 @@
    "icon": "🧬",
    "label": "Arv, abstract och interface — animerad guide",
    "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/oop-guide.html"
+  },
+  {
+   "icon": "🎬",
+   "label": "Designmönster — animerad guide (Strategy, Observer, Builder, Repository, Factory)",
+   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/designmonster-guide.html"
+  },
+  {
+   "icon": "🧱",
+   "label": "SOLID — visuell guide",
+   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/solid-guide.html"
+  },
+  {
+   "icon": "🔴",
+   "label": "TDD och mock — animerad guide (rött, grönt, blått, och varför vi testar koden och inte databasen)",
+   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/tdd-guide.html"
+  },
+  {
+   "icon": "🧭",
+   "label": "Vägar efter utbildningen — framtida jobb, med fler övningar efter kurs 4",
+   "href": "https://marcusjobb.github.io/YRGO-CLO26-Portal/vagar-efter-kurs-4.html"
   }
  ],
  "betyg": {

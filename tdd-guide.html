@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TDD och mock – animerad guide</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d1d1f; --muted:#62666d; --line:#dedbd1;
+  --accent:#4f46e5; --accent-bg:#e9e7fd;
+  --bad:#dc2626; --bad-bg:#fde8e8;
+  --ok:#16a34a; --ok-bg:#e2f6e8;
+  --warn:#f59e0b; --warn-bg:#fff4dc;
+  --iface:#7c3aed; --iface-bg:#efe7fd;
+  --weapon:#0284c7; --weapon-bg:#e0f2fd;
+  --code-bg:#14161a; --code-ink:#e8e8ea; --code-line:#2a2d35; --code-hl:#2f3550;
+  --k:#c792ea; --t:#82aaff; --s:#c3e88d; --c:#7f8794; --n:#f78c6c;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15161a; --card:#1f2127; --ink:#f0f0f2; --muted:#a0a4ab; --line:#33363e;
+    --accent:#818cf8; --accent-bg:#2a2c4a;
+    --bad:#f87171; --bad-bg:#3b2224;
+    --ok:#4ade80; --ok-bg:#1f3527;
+    --warn:#fbbf24; --warn-bg:#3b3220;
+    --iface:#a78bfa; --iface-bg:#2d2547;
+    --weapon:#38bdf8; --weapon-bg:#1c3342;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 40px}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding:24px 0 8px}
+h1{margin:0 0 4px;font-size:1.6rem}
+.lead{margin:0;color:var(--muted)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.picker .lbl{color:var(--muted);font-size:.9rem}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[disabled]{opacity:.5;cursor:default}
+.blurb{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-bg);border-radius:0 8px 8px 0;font-size:.95rem}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.dot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+.dot[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.dot.done{color:var(--ink);border-color:var(--accent)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:1fr}.stagecol{order:-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cardhead{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.cardhead button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:2px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+pre.code{margin:0;padding:12px 0;background:var(--code-bg);color:var(--code-ink);font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;min-height:340px}
+pre.code .ln{display:block;padding:0 14px 0 8px;white-space:pre;border-left:3px solid transparent;opacity:.72;transition:opacity .4s,background .4s}
+pre.code .ln.hl{opacity:1;background:var(--code-hl);border-left-color:var(--accent)}
+pre.code .ln b{display:inline-block;width:2.2em;color:var(--c);font-weight:400;user-select:none}
+.k{color:var(--k)}.t{color:var(--t)}.s{color:var(--s)}.c{color:var(--c);font-style:italic}.n{color:var(--n)}
+.stagewrap{position:relative;width:100%;background:var(--card)}
+.stage{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0}
+.box{position:absolute;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 10px;
+  transition:left .8s ease,top .8s ease,width .8s ease,height .8s ease,opacity .5s ease,background .5s,border-color .5s,transform .8s ease;overflow:hidden}
+.box .bt{font-weight:700;font-size:15px;line-height:1.2}
+.box .bs{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.25}
+.box.hero{background:var(--accent-bg);border-color:var(--accent)}
+.box.hero .bt{font-size:18px}
+.box.bad{background:var(--bad-bg);border-color:var(--bad)}
+.box.ok{background:var(--ok-bg);border-color:var(--ok)}
+.box.chunk{background:var(--warn-bg);border-color:var(--warn);padding:5px 10px;z-index:2}
+.box.chunk .bt{font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.box.weapon{background:var(--weapon-bg);border-color:var(--weapon);z-index:2;padding:8px 6px;text-align:center}
+.box.weapon .bt{font-size:13px}
+.box.weapon.active{box-shadow:0 0 0 4px color-mix(in srgb,var(--weapon) 35%,transparent)}
+.box.iface{background:var(--iface-bg);border-color:var(--iface);border-style:dashed;text-align:center}
+.box.note{background:var(--ok-bg);border-color:var(--ok);text-align:center;padding:6px}
+.box.note .bt{font-size:14px;color:var(--ok)}
+.box.note.bad{background:var(--bad-bg);border-color:var(--bad)}
+.box.note.bad .bt{color:var(--bad)}
+svg.arrows{position:absolute;left:0;top:0;width:640px;height:400px;pointer-events:none;z-index:1}
+svg.arrows .a{opacity:0;transition:opacity .4s}
+svg.arrows .a.on{opacity:1}
+.packet{position:absolute;left:0;top:0;z-index:5;opacity:0;pointer-events:none}
+.packet span{display:block;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 10px;font:600 12.5px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.packet.big span{font-size:20px;padding:9px 22px;background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.box.sign{background:var(--accent);border-color:var(--accent);text-align:center;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:6}
+.box.sign .bt{font-size:26px;color:#fff;letter-spacing:.5px}
+.box.sign.ok{background:var(--ok);border-color:var(--ok)}
+.box.sign.bad{background:var(--bad);border-color:var(--bad)}
+.box.sign.bad .bt{font-size:21px}
+.explain{padding:14px 16px;border-top:1px solid var(--line)}
+.explain h2{margin:0 0 4px;font-size:1.1rem}
+.explain p{margin:4px 0}
+.tip{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn);font-size:.95rem}
+.out{margin:0;padding:10px 14px;background:var(--code-bg);color:var(--code-ink);font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;min-height:84px;border-top:1px solid var(--line)}
+.out[hidden]{display:none}
+.out .p{color:var(--c)}
+.out .l{display:block;animation:fade .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:10px 0 14px}
+.bar .steps{margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.dot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{margin-top:22px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){
+  .box,svg.arrows .a,pre.code .ln{transition:none}
+  .out .l{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>TDD och mock – animerad guide</h1>
+    <p class="lead">Se hur TDD fungerar, med rött, grönt och blått, och varför vi byter ut databasen och skrivaren mot mocks när vi testar. Klicka dig igenom eller tryck på Spela upp.</p>
+  </header>
+
+  <div class="picker" id="patterns" role="tablist" aria-label="Ämne"><span class="lbl">Ämne:</span></div>
+  <p class="blurb" id="blurb"></p>
+  <div class="bar">
+    <div class="steps" id="steps" aria-label="Steg"></div>
+    <div class="controls">
+      <button class="btn" id="back" type="button">← Tillbaka</button>
+      <button class="btn primary" id="play" type="button">▶ Spela upp</button>
+      <button class="btn" id="next" type="button">Nästa →</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <section class="card" aria-label="C#-kod">
+      <div class="cardhead"><span id="codeTitle">Program.cs</span><button id="copy" type="button">Kopiera</button></div>
+      <pre class="code" id="code" tabindex="0"></pre>
+    </section>
+
+    <section class="card stagecol" aria-label="Animerad bild">
+      <div class="stagewrap" id="stagewrap">
+        <div class="stage" id="stage">
+          <svg class="arrows" id="arrows" viewBox="0 0 640 400" aria-hidden="true">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <pre class="out" id="out" aria-live="polite" hidden></pre>
+      <div class="explain" aria-live="polite">
+        <h2 id="title"></h2>
+        <div id="text"></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Fler guider: <a href="oop-guide.html">arv och interface</a>, <a href="designmonster-guide.html">designmönster</a> och <a href="solid-guide.html">SOLID</a>.
+    Tips: pilknapparna på tangentbordet fungerar också.
+  </footer>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const W = 640, H = 400;
+
+/* Varje steg ändrar bara det som ska ändras. Resten ärvs från steget innan. */
+
+/* Fasboxarna högst upp i TDD-bilden */
+const PHASES = {
+  red:   { x:20,  y:14, w:190, h:62, o:1, cls:'', t:'🔴 Rött',  s:'testet fallerar' },
+  green: { x:225, y:14, w:190, h:62, o:1, cls:'', t:'🟢 Grönt', s:'minsta koden som funkar' },
+  blue:  { x:430, y:14, w:190, h:62, o:1, cls:'', t:'🔵 Blått', s:'städa, testet vakar' }
+};
+const SIGN = { x:150, y:236, w:340, h:64, o:0, cls:'sign', t:'' };
+const NOTE = { x:90, y:322, w:460, h:50 };
+
+/* ---------- TDD ---------- */
+const TDD = {
+  id: 'tdd', name: 'TDD', codeTitle: 'HeroTests.cs',
+  blurb: '<b>TDD:</b> skriv testet först, se det bli rött, skriv minsta möjliga kod så det blir grönt, och städa sedan med blått. Om och om igen, i små steg.',
+  elements: ['red','green','blue','test','code','sign','note'],
+  steps: [
+    { title: 'Skriv testet först',
+      file: 'HeroTests.cs',
+      text: '<p><b>TDD</b> betyder <i>Test-Driven Development</i>: testet kommer <b>först</b>, koden efteråt. Vi börjar med en önskelista: <b>Mira har 100 hälsa, tar 20 skada, och då ska hon ha 80 kvar.</b></p><p><b>Vardagsliknelse:</b> du bestämmer hur kladdkakan ska smaka <i>innan</i> du börjar baka. Då vet du när den är färdig.</p>',
+      code: `public class HeroTests
+{
+    [Fact]
+    public void TakeDamage_ReducesHealth()
+    {
+        var mira = new Hero { Health = 100 };
+
+        mira.TakeDamage(20);
+
+        Assert.Equal(80, mira.Health);
+    }
+}`,
+      hl: [6, 10],
+      set: {
+        red: PHASES.red, green: PHASES.green, blue: PHASES.blue,
+        test: { x:20,  y:100, w:230, h:110, o:1, cls:'hero', t:'Testet', s:'Mira har 100 hälsa, tar 20 skada. Förväntat: 80' },
+        code: { x:390, y:100, w:230, h:110, o:1, cls:'iface', t:'Hero.TakeDamage()', s:'finns inte än' },
+        sign: SIGN,
+        note: { ...NOTE, o:1, cls:'note', t:'Testet är en önskelista' }
+      },
+      arrows: [ { a:'test', b:'code', label:'anropar' } ]
+    },
+    { title: '🔴 Rött: testet misslyckas (och det är meningen)',
+      file: 'Hero.cs',
+      text: '<p>Vi kör testet. <code>Hero</code> finns nu, men <code>TakeDamage</code> gör ingenting än. Mira har fortfarande 100 hälsa, och testet väntade sig 80.</p><p>Rött är <b>bra</b>. Det bevisar att testet kan upptäcka fel. Ett test som aldrig kan bli rött är värdelöst.</p>',
+      code: `public class Hero
+{
+    public int Health { get; set; }
+
+    public void TakeDamage(int amount)
+    {
+        // tomt: vi har inte skrivit något än
+    }
+}`,
+      hl: [5, 8],
+      set: {
+        red:  { cls:'hero bad' },
+        code: { cls:'weapon', s:'finns, men gör ingenting än' },
+        sign: { o:0 },
+        note: { o:0 }
+      },
+      arrows: [ { a:'test', b:'code', label:'anropar' } ],
+      msg: { a:'test', b:'code', out:'TakeDamage(20)', back:'Health = 100' },
+      after: {
+        sign: { o:1, cls:'sign bad', t:'🔴 RÖTT' },
+        note: { o:1, cls:'note bad', t:'Förväntade 80, fick 100' }
+      },
+      lines: ['❌ Misslyckades: TakeDamage_ReducesHealth', '   Expected: 80', '   Actual:   100']
+    },
+    { title: '🟢 Grönt: skriv det minsta som funkar',
+      file: 'Hero.cs',
+      text: '<p>Nu skriver vi precis så mycket kod att testet blir grönt. Inte mer. En rad räcker: <code>Health -= amount;</code></p><p>Frestelsen att fixa allt på en gång är stor. <b>Vänta.</b> Ett test i taget.</p>',
+      code: `public class Hero
+{
+    public int Health { get; set; }
+
+    public void TakeDamage(int amount)
+    {
+        Health -= amount;
+    }
+}`,
+      hl: [7, 7],
+      set: {
+        red:  { cls:'' },
+        green:{ cls:'hero ok' },
+        code: { cls:'hero ok', s:'Health -= amount;' },
+        sign: { o:0 },
+        note: { o:0 }
+      },
+      arrows: [ { a:'test', b:'code', label:'anropar' } ],
+      msg: { a:'test', b:'code', out:'TakeDamage(20)', back:'Health = 80' },
+      after: {
+        sign: { o:1, cls:'sign ok', t:'🟢 GRÖNT' },
+        note: { o:1, cls:'note', t:'80 = 80, testet godkänt' }
+      },
+      lines: ['✅ Godkänt: TakeDamage_ReducesHealth', 'Passed! 1 test']
+    },
+    { title: '🔴 Rött igen: ett kantfall',
+      file: 'HeroTests.cs',
+      text: '<p>Vad händer om Mira bara har 10 hälsa och får 50 i skada? Hälsan ska aldrig bli negativ. Vi skriver testet <b>först</b>.</p><p>Det blir rött direkt: koden ger <code>-40</code>. Ett fel vi hittade <i>innan</i> någon spelare gjorde det.</p>',
+      code: `[Fact]
+public void TakeDamage_NeverGoesBelowZero()
+{
+    var mira = new Hero { Health = 10 };
+
+    mira.TakeDamage(50);
+
+    Assert.Equal(0, mira.Health);
+}`,
+      hl: [4, 8],
+      set: {
+        green:{ cls:'' },
+        red:  { cls:'hero bad' },
+        test: { t:'Test 2: kantfall', s:'Mira har 10 hälsa, tar 50 skada. Förväntat: 0' },
+        code: { cls:'weapon', s:'Health -= amount; (ger -40)' },
+        sign: { o:0 },
+        note: { o:0 }
+      },
+      arrows: [ { a:'test', b:'code', label:'anropar' } ],
+      msg: { a:'test', b:'code', out:'TakeDamage(50)', back:'Health = -40' },
+      after: {
+        sign: { o:1, cls:'sign bad', t:'🔴 RÖTT' },
+        note: { o:1, cls:'note bad', t:'Förväntade 0, fick -40' }
+      },
+      lines: ['❌ Misslyckades: TakeDamage_NeverGoesBelowZero', '   Expected: 0, Actual: -40', 'Failed! 1 misslyckat, 1 godkänt']
+    },
+    { title: '🟢 Grönt igen',
+      file: 'Hero.cs',
+      text: '<p>Vi lägger till en vakt: blir hälsan under noll sätts den till noll. Det är den <b>minsta</b> ändringen som får båda testerna gröna.</p><p>Det gamla testet körs också, så vi märker direkt om vi råkar förstöra något som redan funkade.</p>',
+      code: `public void TakeDamage(int amount)
+{
+    Health -= amount;
+
+    if (Health < 0)
+    {
+        Health = 0;
+    }
+}`,
+      hl: [5, 8],
+      set: {
+        red:  { cls:'' },
+        green:{ cls:'hero ok' },
+        code: { cls:'hero ok', s:'if (Health < 0) Health = 0;' },
+        sign: { o:0 },
+        note: { o:0 }
+      },
+      arrows: [ { a:'test', b:'code', label:'anropar' } ],
+      msg: { a:'test', b:'code', out:'TakeDamage(50)', back:'Health = 0' },
+      after: {
+        sign: { o:1, cls:'sign ok', t:'🟢 GRÖNT' },
+        note: { o:1, cls:'note', t:'Båda testerna godkända' }
+      },
+      lines: ['Passed! 2 tester']
+    },
+    { title: '🔵 Blått: städa med trygghet',
+      file: 'Hero.cs',
+      text: '<p>Nu när allt är grönt får vi städa. <code>Math.Max(0, …)</code> gör samma sak med färre rader. Vi kör testerna igen: <b>fortfarande gröna.</b></p><p>Det är därför vi har tester: de är ett <b>skyddsnät</b>. Du kan förbättra koden utan att vara rädd att något går sönder.</p>',
+      code: `public void TakeDamage(int amount)
+{
+    Health = Math.Max(0, Health - amount);
+}`,
+      hl: [3, 3],
+      set: {
+        green:{ cls:'' },
+        blue: { cls:'hero' },
+        code: { cls:'hero', s:'Math.Max(0, Health - amount)' },
+        sign: { o:0 },
+        note: { o:0 }
+      },
+      arrows: [ { a:'test', b:'code', label:'anropar' } ],
+      msg: { a:'test', b:'code', out:'TakeDamage(50)', back:'Health = 0' },
+      after: {
+        sign: { o:1, cls:'sign', t:'🔵 BLÅTT, fortfarande grönt' },
+        note: { o:1, cls:'note', t:'Renare kod, inget gick sönder' }
+      },
+      lines: ['Passed! 2 tester, inget gick sönder']
+    },
+    { title: 'Rött, grönt, blått, om och om igen',
+      file: 'HeroTests.cs',
+      text: '<p>Det är hela TDD: <b>🔴 skriv ett test som fallerar</b>, <b>🟢 skriv minsta koden som gör det grönt</b>, <b>🔵 städa</b>. Sedan tar du nästa test.</p><p>Varje varv är några minuter. Du slipper gissa om det fungerar, för testet säger det.</p>',
+      tip: '<b>Proffsens tips:</b> ta små steg. Skriv inte tio tester i förväg, och skriv inte mer kod än testet kräver. Det går fortare än det låter, och du slipper felsöka i timmar. Som att baka kladdkaka: smaka efter varje sked, inte först när den är färdig.',
+      code: `// TDD i tre rader:
+// Rött  = skriv ett test som fallerar
+// Grönt = skriv minsta koden som klarar testet
+// Blått = städa, med testerna som skyddsnät
+// Sedan: nästa test.`,
+      hl: [2, 4],
+      set: {
+        blue:  { cls:'' },
+        test:  { o:0 },
+        code:  { o:0 },
+        sign:  { o:0 },
+        note:  { x:90, y:150, w:460, h:80, o:1, cls:'note', t:'🔴 → 🟢 → 🔵 → 🔴 …' }
+      },
+      arrows: [ { a:'red', b:'green', color:'ok' }, { a:'green', b:'blue' } ],
+      keepOut: true
+    }
+  ]
+};
+
+/* ---------- MOCK ---------- */
+const MOCK = {
+  id: 'mock', name: 'Mock', codeTitle: 'OrderService.cs',
+  blurb: '<b>Mock:</b> en låtsasversion av något långsamt eller riskabelt, som en databas eller en skrivare. Då testar vi <i>vår kod</i>, inte omvärlden.',
+  elements: ['printer','svc','db','prReal','dbReal','test','sign','note'],
+  steps: [
+    { title: 'Koden pratar med omvärlden',
+      file: 'OrderService.cs',
+      text: '<p><code>OrderService</code> räknar ut rabatt, <b>sparar ordern i en databas</b> och <b>skriver ut ett kvitto</b>. Det är tre saker: vår egen logik (rabatten) och två saker utanför vår kod.</p><p>Databasen och skrivaren är någon annans jobb. De kan vara långsamma, nere eller sakna papper.</p>',
+      code: `public class OrderService
+{
+    public void PlaceOrder(Order order)
+    {
+        if (order.Total >= 100)
+        {
+            order.Total *= 0.9m;   // 10 % rabatt
+        }
+
+        var db = new SqlDatabase();       // riktig databas
+        db.Save(order);
+
+        var printer = new Printer();      // riktig skrivare
+        printer.Print($"Kvitto: {order.Total} kr");
+    }
+}`,
+      hl: [10, 14],
+      set: {
+        printer: { x:10,  y:20, w:170, h:80, o:1, cls:'weapon', t:'🖨️ Skrivare', s:'papper och bläck' },
+        svc:     { x:205, y:150, w:230, h:100, o:1, cls:'hero', t:'OrderService', s:'rabatt + spara + kvitto' },
+        db:      { x:460, y:20, w:170, h:80, o:1, cls:'weapon', t:'🗄️ Databas', s:'långsam, kan vara nere' },
+        prReal:  { x:10,  y:125, w:170, h:44, o:0, cls:'weapon', t:'Printer', s:'' },
+        dbReal:  { x:460, y:125, w:170, h:44, o:0, cls:'weapon', t:'SqlDatabase', s:'' },
+        test:    { x:20, y:300, w:190, h:64, o:0, cls:'hero', t:'Testet', s:'' },
+        sign:    { x:230, y:300, w:390, h:64, o:0, cls:'sign', t:'' },
+        note:    { x:150, y:330, w:340, h:44, o:0 }
+      },
+      arrows: [ { a:'svc', b:'db', label:'Save' }, { a:'svc', b:'printer', label:'Print' } ]
+    },
+    { title: 'Problemet: testet beror på omvärlden',
+      file: 'OrderServiceTests.cs',
+      text: '<p>Vi vill bara testa <b>rabatten</b>: 200 kr ska bli 180 kr. Men när testet kör <code>PlaceOrder</code> körs <i>allt</i>: databasen sparar på riktigt och skrivaren försöker skriva ut.</p><p>Är skrivaren slut på papper <b>faller testet</b>, fast vår kod är rätt. Det är ett skört test, och det är långsamt också.</p>',
+      code: `[Fact]
+public void PlaceOrder_Gives10PercentDiscount()
+{
+    var service = new OrderService();
+    var order = new Order { Total = 200 };
+
+    service.PlaceOrder(order);
+
+    // Sparas det i en riktig databas? Skrivs papper ut?
+    Assert.Equal(180, order.Total);
+}`,
+      hl: [4, 7],
+      set: {
+        test: { o:1, s:'200 kr, förvänta 180 kr' },
+        sign: { o:0 },
+        note: { o:0 }
+      },
+      arrows: [ { a:'test', b:'svc' }, { a:'svc', b:'db' }, { a:'svc', b:'printer' } ],
+      msgs: [
+        { a:'test', b:'svc', out:'PlaceOrder(200)' },
+        { a:'svc', b:'db', out:'Save', delay:1300 },
+        { a:'svc', b:'printer', out:'Print', delay:1300 }
+      ],
+      after: {
+        db:      { cls:'bad' },
+        printer: { cls:'bad', s:'slut på papper!' },
+        sign:    { o:1, cls:'sign bad', t:'❌ Testet föll' }
+      },
+      lines: ['❌ Misslyckades: PlaceOrder_Gives10PercentDiscount', '   PrinterException: slut på papper']
+    },
+    { title: 'Steg 1: ge koden ett löfte (interface)',
+      file: 'OrderService.cs',
+      text: '<p>Vi låter <code>OrderService</code> prata med två <b>interface</b> i stället för de riktiga klasserna: <code>IOrderRepository</code> och <code>IReceiptPrinter</code>. Ett interface är bara ett <b>löfte</b> om vad som kan göras.</p><p>Resten av koden bryr sig inte om det är en riktig databas eller något annat bakom. I vanliga fall skickar vi in de riktiga.</p>',
+      code: `public interface IOrderRepository { void Save(Order order); }
+public interface IReceiptPrinter  { void Print(string text); }
+
+public class OrderService
+{
+    private readonly IOrderRepository _repository;
+    private readonly IReceiptPrinter _printer;
+
+    public OrderService(IOrderRepository repository, IReceiptPrinter printer)
+    {
+        _repository = repository;
+        _printer = printer;
+    }
+
+    // PlaceOrder anropar _repository.Save och _printer.Print
+}`,
+      hl: [1, 2],
+      set: {
+        printer: { cls:'iface', t:'IReceiptPrinter', s:'löfte: Print(text)' },
+        db:      { cls:'iface', t:'IOrderRepository', s:'löfte: Save(order)' },
+        prReal:  { o:1 },
+        dbReal:  { o:1 },
+        test:    { o:0 },
+        sign:    { o:0 },
+        note:    { o:0 }
+      },
+      arrows: [ { a:'svc', b:'db', dash:true }, { a:'svc', b:'printer', dash:true },
+                { a:'dbReal', b:'db', dash:true, label:'lovar' }, { a:'prReal', b:'printer', dash:true, label:'lovar' } ]
+    },
+    { title: 'Steg 2: i testet byter vi ut dem mot mocks',
+      file: 'OrderServiceTests.cs',
+      text: '<p>I testet skickar vi in <b>låtsasversioner</b>. Med NSubstitute skapar <code>Substitute.For&lt;IOrderRepository&gt;()</code> en sådan på en rad. De gör ingenting på riktigt, men de <b>minns</b> vad som anropades.</p><p><b>Vardagsliknelse:</b> du övar hjärt-lungräddning på en <i>docka</i>, inte på en människa. Samma rörelser, ingen risk.</p>',
+      code: `[Fact]
+public void PlaceOrder_Gives10PercentDiscount()
+{
+    var repository = Substitute.For<IOrderRepository>();
+    var printer = Substitute.For<IReceiptPrinter>();
+    var service = new OrderService(repository, printer);
+    var order = new Order { Total = 200 };
+
+    service.PlaceOrder(order);
+
+    Assert.Equal(180, order.Total);
+    repository.Received(1).Save(order);
+}`,
+      hl: [4, 6],
+      set: {
+        printer: { cls:'ok', t:'🎭 Mock', s:'låtsas-IReceiptPrinter' },
+        db:      { cls:'ok', t:'🎭 Mock', s:'låtsas-IOrderRepository' },
+        prReal:  { o:0.25 },
+        dbReal:  { o:0.25 },
+        test:    { o:1, s:'skickar in mocks' },
+        sign:    { o:0 },
+        note:    { o:0 }
+      },
+      arrows: [ { a:'test', b:'svc' }, { a:'svc', b:'db', dash:true }, { a:'svc', b:'printer', dash:true } ]
+    },
+    { title: 'Nu testar vi bara vår kod',
+      file: 'OrderServiceTests.cs',
+      text: '<p>Samma test igen. Nu går det på millisekunder, utan riktig databas och utan papper. Testet kollar två saker: att <b>rabatten stämmer</b> (180 kr) och att <code>Save</code> <b>anropades en gång</b>.</p><p>Vi testar <i>att vår kod gör rätt sak mot sina löften</i>. Databasen och skrivaren testas på annat håll, av dem som äger dem.</p>',
+      code: `service.PlaceOrder(order);
+
+Assert.Equal(180, order.Total);       // vår rabattlogik
+repository.Received(1).Save(order);   // vi bad om att spara`,
+      hl: [3, 4],
+      set: {
+        sign: { o:0 },
+        note: { o:0 }
+      },
+      arrows: [ { a:'test', b:'svc' }, { a:'svc', b:'db', dash:true }, { a:'svc', b:'printer', dash:true } ],
+      msgs: [
+        { a:'test', b:'svc', out:'PlaceOrder(200)' },
+        { a:'svc', b:'db', out:'Save(180)', delay:1300 },
+        { a:'svc', b:'printer', out:'Print(...)', delay:1300 }
+      ],
+      after: {
+        sign: { o:1, cls:'sign ok', t:'✅ Grönt på 3 ms' }
+      },
+      lines: ['✅ Godkänt: PlaceOrder_Gives10PercentDiscount', 'Passed! 1 test (3 ms)']
+    },
+    { title: 'Vad ska man mocka?',
+      file: 'OrderServiceTests.cs',
+      text: '<p><b>Mocka det som är långsamt, riskabelt eller utanför din kontroll:</b> databas, skrivare, nätverk, mejl, klockan. Då blir testet snabbt och pålitligt.</p><p><b>Mocka aldrig din egen logik.</b> Rabattreglen kör vi på riktigt, för det är den vi vill testa.</p>',
+      tip: '<b>Proffsens tips:</b> mer än en eller två mocks i ett test är en varning. Då gör koden förmodligen för mycket och bör delas upp. Mocks gör inte koden bättre, men de visar tydligt hur mycket en klass beror på.',
+      code: `// Mocka:   databas, skrivare, nätverk, mejl, klockan
+// Mocka inte: din egen logik (rabattregeln)
+//
+// Testet frågar: gör MIN kod rätt,
+// givet att omvärlden svarar som jag vill?`,
+      hl: [1, 2],
+      set: {
+        test: { o:0 },
+        sign: { o:0 },
+        note: { x:150, y:300, w:340, h:60, o:1, cls:'note', t:'Vi testade koden, inte databasen eller skrivaren ✔' }
+      },
+      keepOut: true,
+      arrows: [ { a:'svc', b:'db', dash:true }, { a:'svc', b:'printer', dash:true } ]
+    }
+  ]
+};
+
+const PATTERNS = [TDD, MOCK];
+const COMING = [];
+
+/* ============ HJÄLPFUNKTIONER ============ */
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW = 'class|interface|abstract|override|virtual|public|private|new|return|var|string|void|static|else|if|int|bool|using|namespace|foreach|in|readonly|decimal';
+const TOKEN = new RegExp('(\\/\\/.*$)|(\\$?"(?:[^"\\\\]|\\\\.)*")|\\b('+KW+')\\b|\\b([A-Z][A-Za-z0-9_]*)\\b|\\b(\\d+)\\b','g');
+function highlight(line){
+  let out = '', last = 0, m;
+  TOKEN.lastIndex = 0;
+  while ((m = TOKEN.exec(line))){
+    out += esc(line.slice(last, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 't' : 'n';
+    out += '<span class="'+cls+'">'+esc(m[0])+'</span>';
+    last = m.index + m[0].length;
+  }
+  return out + esc(line.slice(last));
+}
+
+/* ============ TILLSTÅND ============ */
+let pat = TDD, cur = 0, timer = null, token = 0;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const boxes = {};
+const stage = $('stage'), wrap = $('stagewrap'), svg = $('arrows');
+
+/* Bygg en div per element en gång */
+function buildBoxes(){
+  Object.keys(boxes).forEach(k => { boxes[k].remove(); delete boxes[k]; });
+  pat.elements.forEach(id => {
+    const d = document.createElement('div');
+    d.className = 'box'; d.style.opacity = 0;
+    d.innerHTML = '<div class="bt"></div><div class="bs"></div>';
+    stage.appendChild(d); boxes[id] = d;
+  });
+}
+
+/* Räkna ut tillståndet för ett steg: slå ihop alla steg fram till och med i */
+function stateAt(i){
+  const st = {};
+  pat.elements.forEach(id => st[id] = { x:0, y:0, w:100, h:60, o:0, cls:'', t:'', s:'', d:0, r:0 });
+  for (let k = 0; k <= i; k++){
+    const set = pat.steps[k].set || {};
+    Object.keys(set).forEach(id => Object.assign(st[id], set[id]));
+    const aft = k < i ? (pat.steps[k].after || {}) : {};
+    Object.keys(aft).forEach(id => Object.assign(st[id], aft[id]));
+    if (k < i){ Object.keys(set).forEach(id => { st[id].d = 0; }); Object.keys(aft).forEach(id => { st[id].d = 0; }); }
+  }
+  return st;
+}
+
+function applyState(st){
+  Object.keys(st).forEach(id => {
+    const s = st[id], d = boxes[id];
+    d.style.left = s.x+'px'; d.style.top = s.y+'px';
+    d.style.width = s.w+'px'; d.style.height = s.h+'px';
+    d.style.opacity = s.o;
+    d.style.transitionDelay = (s.d || 0) + 'ms';
+    d.style.transform = s.r ? 'rotate(' + s.r + 'deg)' : 'none';
+    d.className = 'box ' + s.cls;
+    d.firstChild.textContent = s.t;
+    d.lastChild.textContent = s.s;
+    d.lastChild.style.display = s.s ? '' : 'none';
+  });
+}
+
+/* Pilar: från kant till kant mellan två boxars mittpunkter */
+function edge(r, tx, ty){
+  const cx = r.x + r.w/2, cy = r.y + r.h/2, dx = tx - cx, dy = ty - cy;
+  if (!dx && !dy) return {x:cx, y:cy};
+  const k = Math.min((r.w/2)/Math.abs(dx || 1e-9), (r.h/2)/Math.abs(dy || 1e-9));
+  return { x: cx + dx*k, y: cy + dy*k };
+}
+function line(st, a, b){
+  const A = st[a], B = st[b];
+  const ac = {x:A.x+A.w/2, y:A.y+A.h/2}, bc = {x:B.x+B.w/2, y:B.y+B.h/2};
+  return { p: edge(A, bc.x, bc.y), q: edge(B, ac.x, ac.y) };
+}
+function drawArrows(st, list){
+  svg.querySelectorAll('.a').forEach(n => n.remove());
+  (list || []).forEach(ar => {
+    const { p, q } = line(st, ar.a, ar.b);
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'a');
+    g.style.color = ar.color ? 'var(--'+ar.color+')' : (ar.dash ? 'var(--iface)' : 'var(--accent)');
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', p.x); l.setAttribute('y1', p.y); l.setAttribute('x2', q.x); l.setAttribute('y2', q.y);
+    l.setAttribute('stroke', 'currentColor'); l.setAttribute('stroke-width', ar.dash ? 2 : 2.5);
+    if (ar.dash) l.setAttribute('stroke-dasharray', '6 5');
+    l.setAttribute('marker-end', 'url(#ah)');
+    g.appendChild(l);
+    if (ar.label){
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', (p.x+q.x)/2 + 8); t.setAttribute('y', (p.y+q.y)/2);
+      t.setAttribute('fill', 'currentColor'); t.setAttribute('font-size', '13');
+      t.setAttribute('font-family', 'ui-monospace,Menlo,Consolas,monospace');
+      t.textContent = ar.label; g.appendChild(t);
+    }
+    svg.appendChild(g);
+    requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('on')));
+  });
+}
+
+/* Pricken(arna) som bär meddelandet. Flera kan åka samtidigt (eller med delay),
+   svar är valfritt, och 'reveal' visar en del när just den pricken kommit fram. */
+function runMessage(st, msgs, myToken, done){
+  const list = Array.isArray(msgs) ? msgs : [msgs];
+  const live = JSON.parse(JSON.stringify(st));
+  let left = list.length;
+  const fin = () => { left--; if (left === 0 && myToken === token) done(); };
+  function reveal(m){
+    if (!m.reveal || myToken !== token) return;
+    Object.keys(m.reveal).forEach(id => Object.assign(live[id], m.reveal[id]));
+    applyState(live);
+  }
+  list.forEach(m => {
+    const { p, q } = line(st, m.a, m.b);
+    const el = document.createElement('div');
+    el.className = 'packet' + (m.big ? ' big' : ''); el.innerHTML = '<span></span>';
+    const span = el.firstChild;
+    stage.appendChild(el);
+    function leg(from, to, text, cb){
+      if (myToken !== token) return;
+      span.textContent = text; el.style.opacity = 1;
+      const anim = el.animate(
+        [{ transform:`translate(${from.x}px,${from.y}px)` }, { transform:`translate(${to.x}px,${to.y}px)` }],
+        { duration: m.dur || 1100, easing:'ease-in-out', fill:'forwards' });
+      anim.onfinish = () => { if (myToken === token) cb(); };
+    }
+    const end = () => { el.remove(); fin(); };
+    const arrive = () => { reveal(m); if (m.back) leg(q, p, m.back, end); else end(); };
+    setTimeout(() => leg(p, q, m.out, arrive), m.delay || 0);
+  });
+}
+
+function showOut(lines, animate){
+  const o = $('out');
+  o.hidden = !(lines && lines.length) && !animate;
+  o.innerHTML = '<span class="p">$ dotnet test</span>' +
+    (lines || []).map((l, i) => {
+      const anim = animate === 'all' || (animate && i === lines.length-1);
+      return '<span class="l"'+(anim ? '' : ' style="animation:none"')+'>'+esc(l)+'</span>';
+    }).join('');
+}
+
+/* Delar som ska dyka upp först när meddelandet kommit fram */
+function applyAfter(st, step){
+  if (!step.after) return;
+  const st2 = JSON.parse(JSON.stringify(st));
+  Object.keys(step.after).forEach(id => Object.assign(st2[id], step.after[id]));
+  applyState(st2);
+}
+
+/* ============ VISA ETT STEG ============ */
+function show(i){
+  cur = Math.max(0, Math.min(pat.steps.length-1, i));
+  const step = pat.steps[cur], st = stateAt(cur), myToken = ++token;
+  stage.querySelectorAll('.packet').forEach(n => n.remove());
+
+  const lines = step.code.split('\n');
+  $('code').innerHTML = lines.map((l, n) =>
+    '<span class="ln'+(step.hl && n+1 >= step.hl[0] && n+1 <= step.hl[1] ? ' hl' : '')+'"><b>'+(n+1)+'</b>'+highlight(l)+'</span>').join('');
+  $('title').textContent = (cur+1) + '. ' + step.title;
+  $('codeTitle').textContent = step.file || pat.codeTitle;
+  $('text').innerHTML = step.text;
+  const tip = $('tip'); tip.hidden = !step.tip; tip.innerHTML = step.tip || '';
+
+  applyState(st);
+  drawArrows(st, []);
+  const prevLines = (pat.steps.slice(0, cur).reverse().find(x => x.lines) || {}).lines;
+  const own = step.lines;
+  const msgs = step.msgs || step.msg;
+
+  const delay = reduce ? 0 : 850;
+  setTimeout(() => {
+    if (myToken !== token) return;
+    drawArrows(st, step.arrows);
+    if (msgs && !reduce){
+      showOut(step.msgs ? [] : (own ? own.slice(0, -1) : []), false);
+      runMessage(st, msgs, myToken, () => { applyAfter(st, step); showOut(own, own ? (step.msgs ? 'all' : true) : false); });
+    } else {
+      applyAfter(st, step);
+      showOut(own || (step.keepOut ? prevLines : null) || [], false);
+    }
+  }, delay);
+  if (!own && !step.keepOut) showOut([], false);
+
+  document.querySelectorAll('.dot').forEach((d, n) => {
+    d.setAttribute('aria-current', n === cur ? 'step' : 'false');
+    d.classList.toggle('done', n < cur);
+  });
+  $('back').disabled = cur === 0;
+  $('next').disabled = cur === pat.steps.length-1;
+  try { history.replaceState(null, '', '#' + pat.id + '-' + (cur+1)); } catch (e) {}
+}
+
+/* ============ UI ============ */
+function buildSteps(){
+  const sp = $('steps'); sp.innerHTML = '';
+  pat.steps.forEach((st, n) => {
+    const d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button'; d.textContent = n+1; d.title = st.title;
+    d.addEventListener('click', () => { stop(); show(n); });
+    sp.appendChild(d);
+  });
+}
+function buildUI(){
+  const pk = $('patterns');
+  PATTERNS.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = p.name; b.dataset.id = p.id;
+    b.setAttribute('role', 'tab');
+    b.addEventListener('click', () => setPattern(p, 0));
+    pk.appendChild(b);
+  });
+  COMING.forEach(n => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.disabled = true; b.textContent = n + ' (kommer)';
+    pk.appendChild(b);
+  });
+}
+function setPattern(p, step){
+  stop(); token++;
+  pat = p;
+  document.querySelectorAll('#patterns .chip[data-id]').forEach(c =>
+    c.setAttribute('aria-selected', c.dataset.id === p.id ? 'true' : 'false'));
+  $('blurb').innerHTML = p.blurb;
+  buildBoxes(); buildSteps();
+  show(step);
+}
+function fit(){
+  const k = wrap.clientWidth / W;
+  stage.style.transform = 'scale('+k+')';
+  wrap.style.height = (H*k)+'px';
+}
+function stop(){ clearInterval(timer); timer = null; $('play').textContent = '▶ Spela upp'; }
+function play(){
+  if (timer){ stop(); return; }
+  if (cur >= pat.steps.length-1) show(0);
+  $('play').textContent = '⏸ Pausa';
+  timer = setInterval(() => {
+    if (cur >= pat.steps.length-1){ stop(); return; }
+    show(cur+1);
+  }, 8500);
+}
+$('next').addEventListener('click', () => { stop(); show(cur+1); });
+$('back').addEventListener('click', () => { stop(); show(cur-1); });
+$('play').addEventListener('click', play);
+$('copy').addEventListener('click', async () => {
+  const b = $('copy');
+  try { await navigator.clipboard.writeText(pat.steps[cur].code); b.textContent = 'Kopierad ✓'; }
+  catch (e) { b.textContent = 'Markera koden själv'; }
+  setTimeout(() => b.textContent = 'Kopiera', 1800);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight'){ stop(); show(cur+1); }
+  if (e.key === 'ArrowLeft'){ stop(); show(cur-1); }
+});
+window.addEventListener('resize', fit);
+
+buildUI(); fit();
+{
+  const m = /^#([a-z]+)-(\d+)$/.exec(location.hash);
+  const p = m ? (PATTERNS.find(x => x.id === m[1]) || TDD) : ARV;
+  setPattern(p, m ? parseInt(m[2], 10) - 1 : 0);
+}
+</script>
+<!-- nion-copyright --><p class="nion-copyright" style="max-width:900px;margin:28px auto 80px;padding:0 16px;font:12px/1.5 system-ui,sans-serif;color:#8a8f98;text-align:center">© 2025–2026 Nion Education. Alla rättigheter förbehållna. Fritt att läsa, men får inte användas av andra skolor eller utbildningsanordnare utan skriftligt tillstånd från Nion Education. Delar bygger på källor som anges i respektive dokument. <a href="https://github.com/marcusjobb/YRGO-CLO26-Portal/blob/main/LICENSE.md" style="color:inherit">Villkor</a></p>
+</body>
+</html>
