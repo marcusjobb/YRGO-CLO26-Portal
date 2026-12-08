@@ -123,8 +123,9 @@ pre.code .ln.miss{opacity:1;background:rgba(248,113,113,.22);border-left-color:#
 
 .box.bubble{background:var(--card);border-color:var(--ink);overflow:visible;text-align:center;padding:6px 8px;z-index:4}
 .box.bubble .bt{font-size:12.5px;font-weight:600}
-.box.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-5px;
+.box.bubble::after{content:"";position:absolute;left:var(--tx,50%);bottom:-7px;width:10px;height:10px;margin-left:-5px;
   background:var(--card);border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.box.bubble.up::after{bottom:auto;top:-7px;border-width:2px 0 0 2px}
 
 .box.sticky{background:var(--warn-bg);border-color:var(--warn);border-radius:6px;padding:3px 6px;text-align:center;z-index:2}
 .box.sticky .bt{font-size:12px}

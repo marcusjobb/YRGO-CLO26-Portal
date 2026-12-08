@@ -49,6 +49,20 @@ function stateAt(i){
   return st;
 }
 
+/* Pratbubblans svans pekar på den som pratar: nedåt om bubblan ligger över personen, uppåt om den ligger under */
+function tailFor(st, s){
+  const c = r => ({ x: r.x + r.w/2, y: r.y + r.h/2 });
+  const me = c(s);
+  let best = null, bd = Infinity;
+  Object.values(st).forEach(p => {
+    if (!/\bperson\b/.test(p.cls) || !/\btalk\b/.test(p.cls)) return;
+    const q = c(p), dist = Math.hypot(q.x - me.x, q.y - me.y);
+    if (dist < bd){ bd = dist; best = { p, q }; }
+  });
+  if (!best) return null;
+  return { up: best.q.y < me.y, tx: Math.max(14, Math.min(s.w - 14, best.q.x - s.x)) };
+}
+
 function applyState(st){
   Object.keys(st).forEach(id => {
     const s = st[id], d = boxes[id];
@@ -57,7 +71,9 @@ function applyState(st){
     d.style.opacity = s.o;
     d.style.transitionDelay = (s.d || 0) + 'ms';
     d.style.transform = s.r ? 'rotate(' + s.r + 'deg)' : 'none';
-    d.className = 'box ' + s.cls;
+    const tail = s.cls.startsWith('bubble') ? tailFor(st, s) : null;
+    d.className = 'box ' + s.cls + (tail && tail.up ? ' up' : '');
+    d.style.setProperty('--tx', tail ? tail.tx + 'px' : '50%');
     d.dataset.name = s.t;
     d.firstChild.textContent = s.t;
     d.lastChild.textContent = s.s;
