@@ -339,8 +339,22 @@
      }
     },
     {
+     "titel": "Renarnas gröna äng: fyra små TDD-varv",
+     "beskrivning": "Torsdagens läxa, helt grön: fyra korta varv röd, grön, blå (ingen deadline)",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Renarnas gröna äng",
+        "href": "01_unit_testning/exercises/tdd_renarnas_grona_ang.md"
+       }
+      ]
+     }
+    },
+    {
      "titel": "Pepparkaksbageriet: TDD på egen hand",
-     "beskrivning": "Torsdagens läxa: hela röd, grön, blå (ingen deadline)",
+     "beskrivning": "Extra till torsdag: hela röd, grön, blå med fler regler och en bossnivå (ingen deadline)",
      "tags": [],
      "notes": [],
      "ovningar": {
@@ -404,11 +418,217 @@
    "notering": "Mån 14 dec och ons 16 dec: lektion 09–15. Fre 18 dec: handledning online 09–11.",
    "amnen": [
     {
-     "titel": "Scrum, user stories, use cases, Gherkin och estimering",
-     "beskrivning": "Teamets rytm, kundens mening får sitt riktiga namn, use case mot user story och planning poker. Inlämning 1 delas ut",
+     "titel": "Dagsram måndag",
+     "beskrivning": "Agenda, repetition och backspegel för måndagen",
      "tags": [],
      "notes": [],
-     "ovningar": []
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Måndag vecka 51 (dagsram)",
+       "href": "02_scrum_och_mockning/lectures/v51_mandag_dagen_marp.md"
+      }
+     ],
+     "assets": [
+      {
+       "text": "Bild story_till_kod_kedjan.png",
+       "href": "02_scrum_och_mockning/lectures/images/story_till_kod_kedjan.png"
+      },
+      {
+       "text": "Bild scrum_cykel.png",
+       "href": "02_scrum_och_mockning/lectures/images/scrum_cykel.png"
+      },
+      {
+       "text": "Bild tomte_last_fel.png",
+       "href": "02_scrum_och_mockning/lectures/images/tomte_last_fel.png"
+      },
+      {
+       "text": "Bild detektiv_tomte.png",
+       "href": "02_scrum_och_mockning/lectures/images/detektiv_tomte.png"
+      },
+      {
+       "text": "Bild kalender_jul.png",
+       "href": "02_scrum_och_mockning/lectures/images/kalender_jul.png"
+      },
+      {
+       "text": "Bild nissar_sprint.png",
+       "href": "02_scrum_och_mockning/lectures/images/nissar_sprint.png"
+      },
+      {
+       "text": "Bild nisse_lon.png",
+       "href": "02_scrum_och_mockning/lectures/images/nisse_lon.png"
+      },
+      {
+       "text": "Bild nisse_planning_poker.png",
+       "href": "02_scrum_och_mockning/lectures/images/nisse_planning_poker.png"
+      },
+      {
+       "text": "Bild onskelista.png",
+       "href": "02_scrum_och_mockning/lectures/images/onskelista.png"
+      },
+      {
+       "text": "Bild retro_tre_kolumner.png",
+       "href": "02_scrum_och_mockning/lectures/images/retro_tre_kolumner.png"
+      },
+      {
+       "text": "Bild scrumtavla_nissar.png",
+       "href": "02_scrum_och_mockning/lectures/images/scrumtavla_nissar.png"
+      },
+      {
+       "text": "Bild spindel_klattrar_ner.png",
+       "href": "02_scrum_och_mockning/lectures/images/spindel_klattrar_ner.png"
+      },
+      {
+       "text": "Bild tomte_fel_present.png",
+       "href": "02_scrum_och_mockning/lectures/images/tomte_fel_present.png"
+      },
+      {
+       "text": "Bild tomte_product_owner.png",
+       "href": "02_scrum_och_mockning/lectures/images/tomte_product_owner.png"
+      },
+      {
+       "text": "Bild tomte_vettskramd.png",
+       "href": "02_scrum_och_mockning/lectures/images/tomte_vettskramd.png"
+      },
+      {
+       "text": "Bildregister",
+       "href": "02_scrum_och_mockning/lectures/images/bilder.json"
+      }
+     ]
+    },
+    {
+     "titel": "Varför jobba i team?",
+     "beskrivning": "Kodfri introduktion: sex månader till fel present, och varför agilt",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Varför jobba i team? (bildspel)",
+       "href": "02_scrum_och_mockning/lectures/10_varfor_team_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Scrum: roller, sprint och ritualer",
+     "beskrivning": "Product Owner, Scrum Master, teamet, sprint, daily, review och retro",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Scrum: roller och ritualer",
+       "href": "02_scrum_och_mockning/notes/scrum_roller_och_ritualer.md"
+      },
+      {
+       "text": "Scrum enkelt, med tecknade filmer (läxa)",
+       "href": "02_scrum_och_mockning/notes/scrum_enkelt_med_videos.md"
+      }
+     ],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Diskussionsämnen om Scrum",
+        "href": "02_scrum_och_mockning/exercises/diskussionsamnen_scrum.md"
+       },
+       {
+        "text": "Tomtens Scrum-rollspel",
+        "href": "02_scrum_och_mockning/exercises/tomtens_scrum_rollspel.md"
+       },
+       {
+        "text": "Vad är fel med sprinten?",
+        "href": "02_scrum_och_mockning/exercises/vad_ar_fel_med_sprinten.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "Scrum: roller, sprint och ritualer (bildspel)",
+       "href": "02_scrum_och_mockning/lectures/11_scrum_roller_och_ritualer_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "User stories, use cases och Gherkin",
+     "beskrivning": "Från kundens mening till acceptanskriterier och tester",
+     "tags": [],
+     "notes": [
+      {
+       "text": "User stories, use cases och Gherkin",
+       "href": "02_scrum_och_mockning/notes/user_stories_use_cases_gherkin.md"
+      }
+     ],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Skriv user stories: Tomtens önskelista",
+        "href": "02_scrum_och_mockning/exercises/skriv_user_stories_tomtens_onskelista.md"
+       },
+       {
+        "text": "Use case eller user story?",
+        "href": "02_scrum_och_mockning/exercises/use_case_eller_user_story.md"
+       },
+       {
+        "text": "Gherkin från en story",
+        "href": "02_scrum_och_mockning/exercises/gherkin_fran_story.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "User stories, use cases och Gherkin (bildspel)",
+       "href": "02_scrum_och_mockning/lectures/12_user_stories_use_cases_gherkin_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Estimering och planning poker",
+     "beskrivning": "Relativ estimering, story points och velocity",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Estimering och planning poker",
+       "href": "02_scrum_och_mockning/notes/estimering_planning_poker.md"
+      }
+     ],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Planning poker med Tomten",
+        "href": "02_scrum_och_mockning/exercises/planning_poker_tomten.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "Estimering och planning poker (bildspel)",
+       "href": "02_scrum_och_mockning/lectures/13_estimering_planning_poker_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Läxa: Scrum i vardagen",
+     "beskrivning": "Tisdag eller torsdag, ingen deadline. Inkluderar Agile Cartoons.",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Läxa": [
+       {
+        "text": "Scrum i vardagen",
+        "href": "02_scrum_och_mockning/exercises/laxa_scrum_i_vardagen.md"
+       }
+      ]
+     }
+    },
+    {
+     "titel": "Programmeringstermer: Scrum",
+     "beskrivning": "Termlista inför tentan. Läs igenom en gång.",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Termlista: Scrum, user stories och estimering",
+       "href": "02_scrum_och_mockning/terms/scrum_termer.md"
+      }
+     ],
+     "ovningar": {}
     },
     {
      "titel": "Interface, mockning och DI",
@@ -419,7 +639,8 @@
     }
    ],
    "publish": null,
-   "tentafragor": []
+   "tentafragor": [],
+   "mapp": "02_scrum_och_mockning"
   },
   {
    "nr": 52,
