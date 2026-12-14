@@ -631,15 +631,115 @@
      "ovningar": {}
     },
     {
-     "titel": "Interface, mockning och DI",
-     "beskrivning": "Göra kod testbar, jämföra testramverk (xUnit, NUnit, MSTest, NSubstitute) och prata med en AI från kod",
+     "titel": "Dagsram onsdag",
+     "beskrivning": "Agenda, repetition och backspegel för onsdagen",
      "tags": [],
      "notes": [],
-     "ovningar": []
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Onsdag vecka 51 (dagsram)",
+       "href": "02_scrum_och_mockning/lectures/v51_onsdag_dagen_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Interface, mockning och DI",
+     "beskrivning": "Göra kod testbar: interface, handskriven fake, NSubstitute och konstruktorinjektion",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Interface, mockning och DI",
+       "href": "02_scrum_och_mockning/notes/interface_mockning_och_di.md"
+      }
+     ],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Tomtens postbud: interface och fake",
+        "href": "02_scrum_och_mockning/exercises/tomtens_postbud_interface.md"
+       },
+       {
+        "text": "Mocka chatten med NSubstitute",
+        "href": "02_scrum_och_mockning/exercises/mocka_chatten_nsubstitute.md"
+       },
+       {
+        "text": "Testa felsvaret",
+        "href": "02_scrum_och_mockning/exercises/testa_felsvaret.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "Varför mocka? Interface (bildspel)",
+       "href": "02_scrum_och_mockning/lectures/21_varfor_mocka_och_interface_marp.md"
+      },
+      {
+       "text": "NSubstitute (bildspel)",
+       "href": "02_scrum_och_mockning/lectures/22_nsubstitute_marp.md"
+      },
+      {
+       "text": "Dependency injection (bildspel)",
+       "href": "02_scrum_och_mockning/lectures/23_dependency_injection_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Testramverk och att prata med en AI från kod",
+     "beskrivning": "xUnit, NUnit, MSTest och NSubstitute jämförda, och hur chatboxen når en AI utan att testerna gör det",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Testramverk jämförda",
+       "href": "02_scrum_och_mockning/notes/testramverk_jamfort.md"
+      }
+     ],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Testramverk och AI från kod (bildspel)",
+       "href": "02_scrum_och_mockning/lectures/24_testramverk_och_ai_fran_kod_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Läxa: Mocka Tomtens lista",
+     "beskrivning": "Torsdag eller fredag, ingen deadline. Minst fyra gröna varv.",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Läxa": [
+       {
+        "text": "Mocka Tomtens lista",
+        "href": "02_scrum_och_mockning/exercises/laxa_mocka_tomtens_lista.md"
+       }
+      ]
+     }
+    },
+    {
+     "titel": "Programmeringstermer: Mockning",
+     "beskrivning": "Termlista inför tentan. Läs igenom en gång.",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Termlista: interface, mockning och DI",
+       "href": "02_scrum_och_mockning/terms/mockning_termer.md"
+      }
+     ],
+     "ovningar": {}
     }
    ],
    "publish": null,
-   "tentafragor": [],
+   "tentafragor": [
+    {
+     "text": "Övningsfrågor: vecka 51, Scrum, user stories och Gherkin",
+     "href": "02_scrum_och_mockning/pre-exam/01_scrum_och_user_stories.md"
+    },
+    {
+     "text": "Övningsfrågor 2: vecka 51, interface, mockning och DI",
+     "href": "02_scrum_och_mockning/pre-exam/02_mockning_och_di.md"
+    }
+   ],
    "mapp": "02_scrum_och_mockning"
   },
   {
