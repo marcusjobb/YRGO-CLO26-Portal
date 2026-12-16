@@ -682,6 +682,16 @@
        "text": "Dependency injection (bildspel)",
        "href": "02_scrum_och_mockning/lectures/23_dependency_injection_marp.md"
       }
+     ],
+     "assets": [
+      {
+       "text": "Bild rudolf_sjuk_slojor.png",
+       "href": "02_scrum_och_mockning/lectures/images/rudolf_sjuk_slojor.png"
+      },
+      {
+       "text": "Bild tomte_failure_paket.png",
+       "href": "02_scrum_och_mockning/lectures/images/tomte_failure_paket.png"
+      }
      ]
     },
     {
@@ -747,25 +757,345 @@
    "titel": "Allt hänger ihop: integrationstester och tentan",
    "tid": "",
    "mal": "Förstår testpyramiden och hur man testar hela bygget, och klarar tentan.",
-   "notering": "Mån 21 dec och ons 23 dec online. Tenta ons 23 dec 09–11. Ingen lektion eller handledning 24 dec – 3 jan. Inlämning 1 (grupp) lämnas in sön 3 jan 23:59.",
+   "notering": "Mån 21 dec och ons 23 dec online. Tenta ons 23 dec 09–11 på exam.net, därefter en kort avslutning (sprint review och tillbakablick, beslut Marcus 2026-12-15). CI/CD är bonus över jul. Ingen lektion eller handledning 24 dec – 3 jan. Inlämning 1 (grupp) lämnas in sön 3 jan 23:59.",
    "amnen": [
     {
-     "titel": "Integrationstester och testpyramiden",
-     "beskrivning": "Från unit tests till hela systemet",
+     "titel": "Dagsram måndag",
+     "beskrivning": "Agenda, repetition och backspegel för måndagen",
      "tags": [],
      "notes": [],
-     "ovningar": []
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Måndag vecka 52 (dagsram)",
+       "href": "03_integrationstester_och_cicd/lectures/v52_mandag_dagen_marp.md"
+      }
+     ],
+     "assets": [
+      {
+       "text": "Bild cicd_nissarna_rullband.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/cicd_nissarna_rullband.png"
+      },
+      {
+       "text": "Bild databas_snoglob.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/databas_snoglob.png"
+      },
+      {
+       "text": "Bild detektiv_tomte.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/detektiv_tomte.png"
+      },
+      {
+       "text": "Bild flaky_klocka.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/flaky_klocka.png"
+      },
+      {
+       "text": "Bild fuskaren.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/fuskaren.png"
+      },
+      {
+       "text": "Bild kalender_jul.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/kalender_jul.png"
+      },
+      {
+       "text": "Bild mars_orbiter_serie.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/mars_orbiter_serie.png"
+      },
+      {
+       "text": "Bild nissar_sprint.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/nissar_sprint.png"
+      },
+      {
+       "text": "Bild nisse_lon.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/nisse_lon.png"
+      },
+      {
+       "text": "Bild nisse_planning_poker.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/nisse_planning_poker.png"
+      },
+      {
+       "text": "Bild onskelista.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/onskelista.png"
+      },
+      {
+       "text": "Bild retro_tre_kolumner.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/retro_tre_kolumner.png"
+      },
+      {
+       "text": "Bild sabotor.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/sabotor.png"
+      },
+      {
+       "text": "Bild scrum_cykel.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/scrum_cykel.png"
+      },
+      {
+       "text": "Bild scrumtavla_nissar.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/scrumtavla_nissar.png"
+      },
+      {
+       "text": "Bild slade_lyfter_inte.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/slade_lyfter_inte.png"
+      },
+      {
+       "text": "Bild spindel_klattrar_ner.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/spindel_klattrar_ner.png"
+      },
+      {
+       "text": "Bild tackning_snotacke.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/tackning_snotacke.png"
+      },
+      {
+       "text": "Bild testpyramid_presenter.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/testpyramid_presenter.png"
+      },
+      {
+       "text": "Bild tomte_fel_present.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/tomte_fel_present.png"
+      },
+      {
+       "text": "Bild tomte_last_fel.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/tomte_last_fel.png"
+      },
+      {
+       "text": "Bild tomte_product_owner.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/tomte_product_owner.png"
+      },
+      {
+       "text": "Bild tomte_shake_it_off.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/tomte_shake_it_off.png"
+      },
+      {
+       "text": "Bild tomte_vettskramd.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/tomte_vettskramd.png"
+      },
+      {
+       "text": "Bild tomtens_semester.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/tomtens_semester.png"
+      },
+      {
+       "text": "Bild tva_rum_en_vag.png",
+       "href": "03_integrationstester_och_cicd/lectures/images/tva_rum_en_vag.png"
+      },
+      {
+       "text": "Bildregister",
+       "href": "03_integrationstester_och_cicd/lectures/images/bilder.json"
+      }
+     ]
     },
     {
-     "titel": "Tentan, CI/CD och sprint review",
-     "beskrivning": "Tenta 09–11 på exam.net, därefter automatiska tester",
+     "titel": "Helheten: alla delar gröna, släden lyfter ändå inte",
+     "beskrivning": "Berättelsen om en rymdsond och en släde som inte lyfter",
      "tags": [],
      "notes": [],
-     "ovningar": []
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Helheten (bildspel)",
+       "href": "03_integrationstester_och_cicd/lectures/10_helheten_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Testpyramiden",
+     "beskrivning": "Unit, integration och hela systemet: vad testar man var?",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Integrationstester och testpyramiden",
+       "href": "03_integrationstester_och_cicd/notes/integrationstester_och_testpyramiden.md"
+      }
+     ],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Sortera testerna i pyramiden",
+        "href": "03_integrationstester_och_cicd/exercises/pyramiden_sortera_testerna.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "Testpyramiden (bildspel)",
+       "href": "03_integrationstester_och_cicd/lectures/11_testpyramiden_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Integrationstest i praktiken",
+     "beskrivning": "Riktiga delar ihop, låtsasdel bara vid kanten",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Tomtens rullband: skriv integrationstestet",
+        "href": "03_integrationstester_och_cicd/exercises/tomtens_rullband_integrationstest.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "Integrationstest i praktiken (bildspel)",
+       "href": "03_integrationstester_och_cicd/lectures/12_integrationstest_i_praktiken_marp.md"
+      }
+     ],
+     "examples": [
+      {
+       "text": "Verkstaden: elva gröna, ett rött",
+       "href": "03_integrationstester_och_cicd/examples/verkstaden_enhetstester_grona_integration_rod.md"
+      }
+     ]
+    },
+    {
+     "titel": "Testa mot en databas: SQLite i minnet",
+     "beskrivning": "En ny, tom databas för varje test",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Testa mot databas med SQLite i minnet",
+       "href": "03_integrationstester_och_cicd/notes/testa_mot_databas_sqlite.md"
+      }
+     ],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Testa mot SQLite i minnet",
+        "href": "03_integrationstester_och_cicd/exercises/testa_mot_sqlite_i_minnet.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "Testa mot databas (bildspel)",
+       "href": "03_integrationstester_och_cicd/lectures/13_testa_mot_databas_marp.md"
+      }
+     ],
+     "examples": [
+      {
+       "text": "Verkstaden: testa mot SQLite",
+       "href": "03_integrationstester_och_cicd/examples/verkstaden_testa_mot_sqlite.md"
+      }
+     ]
+    },
+    {
+     "titel": "Testtäckning och flaky tests",
+     "beskrivning": "Hur mycket testas, och testet som ibland blir rött utan att koden ändrats",
+     "tags": [],
+     "notes": [
+      {
+       "text": "Testtäckning och flaky tests",
+       "href": "03_integrationstester_och_cicd/notes/testtackning_och_flaky_tests.md"
+      }
+     ],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Jaga det flaky testet",
+        "href": "03_integrationstester_och_cicd/exercises/jaga_den_flaky_testet.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "Testtäckning och flaky tests (bildspel)",
+       "href": "03_integrationstester_och_cicd/lectures/14_testtackning_och_flaky_tests_marp.md"
+      }
+     ],
+     "examples": [
+      {
+       "text": "Verkstaden: tid och testtäckning",
+       "href": "03_integrationstester_och_cicd/examples/verkstaden_tid_och_testtackning.md"
+      }
+     ]
+    },
+    {
+     "titel": "Läxa: Kodkvalitet inför tentan",
+     "beskrivning": "Tisdag 22 dec, ingen deadline. Gröna först.",
+     "tags": [],
+     "notes": [],
+     "ovningar": {
+      "Läxa": [
+       {
+        "text": "Kodkvalitet inför tentan",
+        "href": "03_integrationstester_och_cicd/exercises/kodkvalitet_infor_tentan.md"
+       }
+      ]
+     }
+    },
+    {
+     "titel": "Dagsram onsdag",
+     "beskrivning": "Tentan 09–11, därefter CI/CD, sprint review och jul",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Onsdag vecka 52 (dagsram)",
+       "href": "03_integrationstester_och_cicd/lectures/v52_onsdag_dagen_marp.md"
+      }
+     ]
+    },
+    {
+     "titel": "Bonus över jul: CI/CD och automatiserade tester",
+     "beskrivning": "Pushar, bygger och testar av sig självt",
+     "tags": [],
+     "notes": [
+      {
+       "text": "CI/CD och GitHub Actions",
+       "href": "03_integrationstester_och_cicd/notes/cicd_och_github_actions.md"
+      }
+     ],
+     "ovningar": {
+      "Övningar": [
+       {
+        "text": "Din första workflow-fil",
+        "href": "03_integrationstester_och_cicd/exercises/din_forsta_workflow.md"
+       }
+      ]
+     },
+     "lektion": [
+      {
+       "text": "CI/CD och automatiserade tester (bildspel)",
+       "href": "03_integrationstester_och_cicd/lectures/21_cicd_och_automatiserade_tester_marp.md"
+      }
+     ],
+     "examples": [
+      {
+       "text": "GitHub Actions: workflow-filen",
+       "href": "03_integrationstester_och_cicd/examples/github_actions_workflow.md"
+      }
+     ]
+    },
+    {
+     "titel": "Sprint review och sprint 3 över jul",
+     "beskrivning": "Vad visar vi, vem gör vad, och en tillbakablick på årets lärdomar (kort onsdag före jul)",
+     "tags": [],
+     "notes": [],
+     "ovningar": {},
+     "lektion": [
+      {
+       "text": "Sprint review och jullov (bildspel)",
+       "href": "03_integrationstester_och_cicd/lectures/22_sprint_review_och_jullov_marp.md"
+      },
+      {
+       "text": "Allt detta har du lärt dig i år (bildspel)",
+       "href": "03_integrationstester_och_cicd/lectures/23_aret_som_gatt_marp.md"
+      }
+     ]
     }
    ],
-   "publish": null,
-   "tentafragor": []
+   "publish": "2026-12-18",
+   "tentafragor": [
+    {
+     "text": "Övningsfrågor: vecka 52, integrationstester och testpyramiden",
+     "href": "03_integrationstester_och_cicd/pre-exam/01_integrationstester_och_testpyramiden.md"
+    },
+    {
+     "text": "Övningsfrågor 2: vecka 52, CI/CD och kodkvalitet",
+     "href": "03_integrationstester_och_cicd/pre-exam/02_cicd_och_kodkvalitet.md"
+    }
+   ],
+   "mapp": "03_integrationstester_och_cicd"
   },
   {
    "nr": 1,
